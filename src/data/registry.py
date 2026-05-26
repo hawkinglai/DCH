@@ -7,6 +7,7 @@ from typing import Callable
 import numpy as np
 
 from . import cifar
+from .generic import load_labels_by_stem, load_labels_by_stems, load_rep_by_stem, load_rep_by_stems
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,22 @@ class DatasetSpec:
         return np.asarray(self.leaf_parent, dtype=np.int64)[y_leaf]
 
 
+def _load_imagenet_labels(data_root):
+    return load_labels_by_stem(data_root, "imagenet")
+
+
+def _load_imagenet_rep(rep_name, data_root):
+    return load_rep_by_stem(rep_name, data_root, "imagenet")
+
+
+def _load_inat21_labels(data_root):
+    return load_labels_by_stems(data_root, ["inat21_family", "inat21"])
+
+
+def _load_inat21_rep(rep_name, data_root):
+    return load_rep_by_stems(rep_name, data_root, ["inat21_family", "inat21"])
+
+
 _DATASETS = {
     "cifar100": DatasetSpec(
         name="cifar100",
@@ -33,6 +50,20 @@ _DATASETS = {
         load_labels=cifar.load_labels,
         load_rep=cifar.load_rep,
         leaf_parent=cifar.CIFAR100_FINE_TO_COARSE,
+    ),
+    "imagenet": DatasetSpec(
+        name="imagenet",
+        num_classes=1000,
+        default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1000),
+        load_labels=_load_imagenet_labels,
+        load_rep=_load_imagenet_rep,
+    ),
+    "inat21": DatasetSpec(
+        name="inat21",
+        num_classes=1103,
+        default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1103),
+        load_labels=_load_inat21_labels,
+        load_rep=_load_inat21_rep,
     ),
 }
 

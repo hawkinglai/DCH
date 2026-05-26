@@ -12,7 +12,8 @@ def sample_per_class(y, n, seed):
     pieces = []
     for c in np.unique(y):
         idx = np.flatnonzero(y == c)
-        pieces.append(rng.choice(idx, size=n, replace=False))
+        size = min(int(n), len(idx))
+        pieces.append(rng.choice(idx, size=size, replace=False))
     out = np.concatenate(pieces).astype(np.int64)
     rng.shuffle(out)
     return out
