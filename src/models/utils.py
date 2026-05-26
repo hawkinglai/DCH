@@ -3,8 +3,7 @@ import torch
 def average_response_torch(p_a: torch.Tensor, p_b: torch.Tensor, eps=1e-12):
     """Average two cache probability tensors and normalize over classes.
 
-    Supports both ``[num_query, num_classes]`` and
-    ``[num_gammas, num_query, num_classes]`` tensors.
+    Supports probability tensors with matching shapes.
     """
     if p_a.shape != p_b.shape:
         raise ValueError(f"p_a and p_b must have the same shape, got {tuple(p_a.shape)} and {tuple(p_b.shape)}")
