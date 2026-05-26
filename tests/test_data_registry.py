@@ -25,4 +25,5 @@ def test_imagenet_and_inat21_dataset_specs_are_registered():
 
     assert inat21.num_classes == 1103
     assert inat21.default_k_grid[-1] == 1103
+    assert 273 in inat21.default_k_grid
     assert inat21.leaf_parent is None

@@ -1,6 +1,6 @@
-from pathlib import Path
-
 import numpy as np
+
+from .generic import load_labels_by_stem, load_rep_by_stem
 
 
 CIFAR100_FINE_TO_COARSE = np.array(
@@ -22,15 +22,9 @@ CIFAR100_FINE_TO_COARSE = np.array(
 
 def load_labels(data_root):
     """Load CIFAR-100 fine labels from pre-saved .npy files."""
-    label_dir = Path(data_root) / "labels"
-    y_train = np.load(label_dir / "cifar100_train.npy").astype(np.int64).reshape(-1)
-    y_val = np.load(label_dir / "cifar100_val.npy").astype(np.int64).reshape(-1)
-    return y_train, y_val
+    return load_labels_by_stem(data_root, "cifar100")
 
 
 def load_rep(rep_name, data_root):
     """Load pre-extracted features for the given representation name."""
-    rep_dir = Path(data_root) / "representations" / rep_name
-    train = np.load(rep_dir / "cifar100_train.npy").astype(np.float32, copy=False)
-    val = np.load(rep_dir / "cifar100_val.npy").astype(np.float32, copy=False)
-    return train, val
+    return load_rep_by_stem(rep_name, data_root, "cifar100")

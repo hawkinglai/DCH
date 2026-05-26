@@ -6,8 +6,8 @@ from typing import Callable
 
 import numpy as np
 
-from . import cifar
-from .generic import load_labels_by_stem, load_labels_by_stems, load_rep_by_stem, load_rep_by_stems
+from . import cifar, inat21
+from .generic import load_labels_by_stem, load_rep_by_stem
 
 
 @dataclass(frozen=True)
@@ -34,14 +34,6 @@ def _load_imagenet_rep(rep_name, data_root):
     return load_rep_by_stem(rep_name, data_root, "imagenet")
 
 
-def _load_inat21_labels(data_root):
-    return load_labels_by_stems(data_root, ["inat21_family", "inat21"])
-
-
-def _load_inat21_rep(rep_name, data_root):
-    return load_rep_by_stems(rep_name, data_root, ["inat21_family", "inat21"])
-
-
 _DATASETS = {
     "cifar100": DatasetSpec(
         name="cifar100",
@@ -61,9 +53,9 @@ _DATASETS = {
     "inat21": DatasetSpec(
         name="inat21",
         num_classes=1103,
-        default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1103),
-        load_labels=_load_inat21_labels,
-        load_rep=_load_inat21_rep,
+        default_k_grid=(3, 13, 51, 273, 1103),
+        load_labels=inat21.load_labels,
+        load_rep=inat21.load_rep,
     ),
 }
 
