@@ -26,7 +26,7 @@ Done:
 - Encodes family strings into stable `int64` family ids.
 - Loads `inat21_family_taxonomy.json`.
 - Builds parent arrays for `order`, `class`, `phylum`, and `kingdom`.
-- Loads iNat21 representations from the requested directory under `representations/`; CLIP should be `clipvitL14`.
+- Loads iNat21 representations from `representations/<rep>/inat21_{train,val}.npy`; CLIP should be `clipvitL14`.
 - Updated `src/data/registry.py` so `inat21` uses this adapter.
 - Changed default iNat21 `k_grid` to taxonomy-aligned cuts: `3, 13, 51, 273, 1103`.
 - Added `tests/test_data_inat21.py`.

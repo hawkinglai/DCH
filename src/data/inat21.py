@@ -10,7 +10,7 @@ from .generic import compact_labels, encode_taxonomy_levels, first_existing, loa
 
 TAXONOMY_LEVELS = ("order", "class", "phylum", "kingdom")
 FAMILY_LABEL_STEMS = ("inat21_family",)
-FEATURE_STEMS = ("inat21_family",)
+FEATURE_STEMS = ("inat21",)
 
 
 def load_labels(data_root) -> tuple[np.ndarray, np.ndarray]:

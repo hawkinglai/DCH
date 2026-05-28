@@ -21,15 +21,15 @@ DATA_ROOT/
       cifar100_val.npy
       imagenet_train.npy
       imagenet_val.npy
-      inat21_family_train.npy
-      inat21_family_val.npy
+      inat21_train.npy
+      inat21_val.npy
     clipvitL14/
       cifar100_train.npy
       cifar100_val.npy
       imagenet_train.npy
       imagenet_val.npy
-      inat21_family_train.npy
-      inat21_family_val.npy
+      inat21_train.npy
+      inat21_val.npy
 ```
 
 Labels are loaded only from `DATA_ROOT/labels`. Representation files are loaded only from `DATA_ROOT/representations/<rep>`. Keep CLIP features under `DATA_ROOT/representations/clipvitL14`.
