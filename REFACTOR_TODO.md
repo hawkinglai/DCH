@@ -26,7 +26,7 @@ Done:
 - Encodes family strings into stable `int64` family ids.
 - Loads `inat21_family_taxonomy.json`.
 - Builds parent arrays for `order`, `class`, `phylum`, and `kingdom`.
-- Supports CLIP representation aliases: `clip`, `clip_nouse`, and `clipvitL14`.
+- Loads iNat21 representations from the requested directory under `representations/`; CLIP should be `clipvitL14`.
 - Updated `src/data/registry.py` so `inat21` uses this adapter.
 - Changed default iNat21 `k_grid` to taxonomy-aligned cuts: `3, 13, 51, 273, 1103`.
 - Added `tests/test_data_inat21.py`.
@@ -52,19 +52,18 @@ Needed:
 - Add ImageNet parent mapping to the dataset adapter.
 - Compare against old `v14_external_wordnet_fixed_results.csv`.
 
-### 3. CLIP Representation Alias Cleanup
+### 3. Representation Path Cleanup
 
-Status: **partially done for iNat21 only**
+Status: **done for CLIP aliases**
 
-Known server state:
+Decision:
 
-- `clip_nouse -> clipvitL14` is a symlink.
-- User clarified that `clip` is also a short alias conceptually.
+- No CLIP representation aliases. Use `clipvitL14` as the directory name.
+- Do not accept `clip` or `clip_nouse` as implicit substitutes; move or symlink data deliberately outside the code if needed.
 
-Needed:
+Still needed:
 
-- Generalize representation alias handling beyond iNat21 if needed.
-- README should recommend `CLIP_REP=clipvitL14` but accept `CLIP_REP=clip`.
+- Keep data layout strict: labels under `DATA_ROOT/labels`, features under `DATA_ROOT/representations/<rep>`.
 
 ### 4. Experiment Script Mode Visibility
 
@@ -165,7 +164,7 @@ Needed:
   - CIFAR-100: available
   - ImageNet: fine metrics available, WordNet pending
   - iNat21: adapter added, taxonomy evaluation wiring pending
-- Document CLIP alias behavior.
+- Document strict representation path behavior.
 
 ## Recommended Next Order
 

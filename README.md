@@ -13,8 +13,8 @@ DATA_ROOT/
     cifar100_val.npy
     imagenet_train.npy
     imagenet_val.npy
-  inat21_family_train_labels.npy
-  inat21_family_val_labels.npy
+    inat21_family_train_labels.npy
+    inat21_family_val_labels.npy
   representations/
     dinov2/
       cifar100_train.npy
@@ -32,7 +32,7 @@ DATA_ROOT/
       inat21_family_val.npy
 ```
 
-For compatibility, representation files may also live directly under `DATA_ROOT/<rep>/...`, and ImageNet labels may live directly under `DATA_ROOT/imagenet_train.npy` / `DATA_ROOT/imagenet_val.npy`.
+Labels are loaded only from `DATA_ROOT/labels`. Representation files are loaded only from `DATA_ROOT/representations/<rep>`. Keep CLIP features under `DATA_ROOT/representations/clipvitL14`.
 
 ## Environment
 
@@ -52,8 +52,6 @@ export CLIP_REP=clipvitL14
 export GAMMA=5
 ```
 
-Use `CLIP_REP=clip` if your local feature directory is named `clip` instead of `clipvitL14`.
-
 ## CIFAR-100
 
 Smoke run:
@@ -70,10 +68,10 @@ cd $ROOT
 FULL=1 bash exps/cifar.sh
 ```
 
-Local CPU example with a different CLIP directory:
+Local CPU example:
 
 ```bash
-ROOT=/home/haijianlai/mrfh/PCFH_torch DATA_ROOT=/home/haijianlai/mrfh/data DEVICE=cpu CLIP_REP=clip conda run -n stc bash exps/cifar.sh
+ROOT=/home/haijianlai/mrfh/PCFH_torch DATA_ROOT=/home/haijianlai/mrfh/data DEVICE=cpu CLIP_REP=clipvitL14 conda run -n stc bash exps/cifar.sh
 ```
 
 ## ImageNet

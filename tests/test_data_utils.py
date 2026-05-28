@@ -17,13 +17,15 @@ def test_sample_per_class_returns_all_when_n_is_nonpositive():
     np.testing.assert_array_equal(sample_per_class(y, n=0, seed=0), np.arange(3))
 
 
-def test_load_labels_by_stems_accepts_label_suffix(tmp_path):
-    from data.generic import load_labels_by_stems
+def test_load_labels_by_stems_uses_labels_directory(tmp_path):
+    from data.generic import load_labels_by_stem
 
-    np.save(tmp_path / "inat21_family_train_labels.npy", np.array([1, 2, 2]))
-    np.save(tmp_path / "inat21_family_val_labels.npy", np.array([2, 3]))
+    labels_dir = tmp_path / "labels"
+    labels_dir.mkdir()
+    np.save(labels_dir / "cifar100_train.npy", np.array([1, 2, 2]))
+    np.save(labels_dir / "cifar100_val.npy", np.array([2, 3]))
 
-    y_train, y_val = load_labels_by_stems(tmp_path, ["inat21_family", "inat21"])
+    y_train, y_val = load_labels_by_stem(tmp_path, "cifar100")
 
     np.testing.assert_array_equal(y_train, np.array([1, 2, 2]))
     np.testing.assert_array_equal(y_val, np.array([2, 3]))

@@ -17,20 +17,14 @@ def load_rep_by_stem(rep_name, data_root, stem: str, *, rep_stem: str | None = N
     return load_rep_by_stems(rep_name, data_root, [rep_stem or stem])
 
 
-def load_rep_by_stems(rep_name, data_root, stems, *, aliases: dict[str, tuple[str, ...]] | None = None):
+def load_rep_by_stems(rep_name, data_root, stems):
     data_root = Path(data_root)
     train_paths = []
     val_paths = []
-    for rep in expand_aliases(str(rep_name), aliases):
-        for stem in stems:
-            train_paths.extend([
-                data_root / "representations" / rep / f"{stem}_train.npy",
-                data_root / rep / f"{stem}_train.npy",
-            ])
-            val_paths.extend([
-                data_root / "representations" / rep / f"{stem}_val.npy",
-                data_root / rep / f"{stem}_val.npy",
-            ])
+    rep = str(rep_name)
+    for stem in stems:
+        train_paths.append(data_root / "representations" / rep / f"{stem}_train.npy")
+        val_paths.append(data_root / "representations" / rep / f"{stem}_val.npy")
     train = np.load(first_existing(*train_paths)).astype(np.float32, copy=False)
     val = np.load(first_existing(*val_paths)).astype(np.float32, copy=False)
     return train, val
@@ -46,7 +40,7 @@ def load_npy_pair(
 ) -> tuple[np.ndarray, np.ndarray]:
     """Load train/val .npy arrays using standard dataset stem conventions."""
     data_root = Path(data_root)
-    suffixes = suffixes or ("{split}.npy", "{split}_labels.npy")
+    suffixes = suffixes or ("{split}.npy",)
     train_paths = split_paths(data_root, stems, "train", subdir=subdir, suffixes=suffixes)
     val_paths = split_paths(data_root, stems, "val", subdir=subdir, suffixes=suffixes)
     train = np.asarray(np.load(first_existing(*train_paths))).reshape(-1)
@@ -66,7 +60,7 @@ def split_paths(
     suffixes: tuple[str, ...],
 ) -> list[Path]:
     paths = []
-    roots = [data_root / subdir, data_root] if subdir else [data_root]
+    roots = [data_root / subdir] if subdir else [data_root]
     for stem in stems:
         for root in roots:
             for suffix in suffixes:
@@ -111,23 +105,9 @@ def encode_taxonomy_levels(
     return level_parents
 
 
-def expand_aliases(name: str, aliases: dict[str, tuple[str, ...]] | None = None) -> tuple[str, ...]:
-    candidates = [name]
-    if aliases is not None:
-        candidates.extend(aliases.get(name, ()))
-    out = []
-    for candidate in candidates:
-        if candidate not in out:
-            out.append(candidate)
-    return tuple(out)
-
-
 def first_existing(*paths: Path) -> Path:
     for path in paths:
         if path.exists():
             return path
     joined = ", ".join(str(path) for path in paths)
     raise FileNotFoundError(f"none of these dataset files exist: {joined}")
-
-
-_first_existing = first_existing

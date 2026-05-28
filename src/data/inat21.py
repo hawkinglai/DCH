@@ -10,12 +10,7 @@ from .generic import compact_labels, encode_taxonomy_levels, first_existing, loa
 
 TAXONOMY_LEVELS = ("order", "class", "phylum", "kingdom")
 FAMILY_LABEL_STEMS = ("inat21_family",)
-FEATURE_STEMS = ("inat21_family", "inat21")
-CLIP_REP_ALIASES = {
-    "clip": ("clipvitL14", "clip_nouse"),
-    "clip_nouse": ("clipvitL14", "clip"),
-    "clipvitL14": ("clip", "clip_nouse"),
-}
+FEATURE_STEMS = ("inat21_family",)
 
 
 def load_labels(data_root) -> tuple[np.ndarray, np.ndarray]:
@@ -68,16 +63,13 @@ def load_taxonomy(data_root, family_labels: np.ndarray | None = None) -> dict[st
 
 
 def load_rep(rep_name, data_root) -> tuple[np.ndarray, np.ndarray]:
-    """Load iNat21 features, accepting historical CLIP directory aliases."""
-    return load_rep_by_stems(rep_name, data_root, FEATURE_STEMS, aliases=CLIP_REP_ALIASES)
+    """Load iNat21 features from the requested representation directory."""
+    return load_rep_by_stems(rep_name, data_root, FEATURE_STEMS)
 
 
 def _load_family_to_levels(data_root) -> dict[str, dict[str, str]]:
     data_root = Path(data_root)
-    path = first_existing(
-        data_root / "labels" / "inat21_family_taxonomy.json",
-        data_root / "inat21_family_taxonomy.json",
-    )
+    path = first_existing(data_root / "labels" / "inat21_family_taxonomy.json")
     data = json.loads(path.read_text())
     records = data.get("family_to_levels", data)
     if not isinstance(records, dict):

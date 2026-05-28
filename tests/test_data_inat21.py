@@ -1,6 +1,7 @@
 import json
 
 import numpy as np
+import pytest
 
 from data import inat21
 
@@ -45,13 +46,23 @@ def test_inat21_load_taxonomy_returns_parent_arrays_aligned_to_family_ids(tmp_pa
         np.testing.assert_array_equal(parent, np.zeros(3, dtype=np.int64))
 
 
-def test_inat21_load_rep_accepts_clip_alias(tmp_path):
+def test_inat21_load_rep_uses_requested_representation_directory(tmp_path):
     rep_dir = tmp_path / "representations" / "clipvitL14"
     rep_dir.mkdir(parents=True)
-    np.save(rep_dir / "inat21_train.npy", np.ones((2, 3), dtype=np.float32))
-    np.save(rep_dir / "inat21_val.npy", np.zeros((1, 3), dtype=np.float32))
+    np.save(rep_dir / "inat21_family_train.npy", np.ones((2, 3), dtype=np.float32))
+    np.save(rep_dir / "inat21_family_val.npy", np.zeros((1, 3), dtype=np.float32))
 
-    train, val = inat21.load_rep("clip", tmp_path)
+    train, val = inat21.load_rep("clipvitL14", tmp_path)
 
     assert train.shape == (2, 3)
     assert val.shape == (1, 3)
+
+
+def test_inat21_load_rep_does_not_alias_clip_to_clipvitl14(tmp_path):
+    rep_dir = tmp_path / "representations" / "clipvitL14"
+    rep_dir.mkdir(parents=True)
+    np.save(rep_dir / "inat21_family_train.npy", np.ones((2, 3), dtype=np.float32))
+    np.save(rep_dir / "inat21_family_val.npy", np.zeros((1, 3), dtype=np.float32))
+
+    with pytest.raises(FileNotFoundError):
+        inat21.load_rep("clip", tmp_path)
