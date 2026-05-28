@@ -10,6 +10,7 @@ context.
 - CIFAR-100 and ImageNet fine-label metrics have been checked against the old code path.
 - ImageNet full selected_D1 fine metrics match the old `v14_external_wordnet_fixed_results.csv` on overlapping cuts.
 - iNat21 data on the server is family-level: 1103 family leaves, with taxonomy levels `order`, `class`, `phylum`, and `kingdom`.
+- Source `v28_source_row_construction_ablation` latest remote commit is output/report-only. Its result is diagnostic: source-row variants remove iNat21 full zero-row collapse but are not main-method replacements.
 - Latest local test result after adding the iNat21 adapter: `12 passed`.
 
 ## TODOs
@@ -32,8 +33,9 @@ Done:
 
 Still needed:
 
-- Wire `building_hierarchy.py` to call `inat21.load_taxonomy()` and emit iNat21 taxonomy metrics.
-- Decide final result shape: one row per taxonomy level is recommended, matching the old iNat21 scripts.
+- After the generic multi-level taxonomy contract exists, wire `building_hierarchy.py` / dataset registry to call `inat21.load_taxonomy()`.
+- Emit one row per taxonomy level (`order`, `class`, `phylum`, `kingdom`), matching the old iNat21 scripts.
+- Do not port v28 `label_source` / `hybrid_zero_backoff` source-row variants into the main torch baseline path; keep them as diagnostic appendix material unless explicitly requested.
 
 ### 2. ImageNet WordNet Taxonomy Adapter
 
@@ -91,9 +93,11 @@ Problem:
 - `eval_partition_generic()` currently accepts only one taxonomy label array.
 - CIFAR-100 works because it has one coarse taxonomy.
 - iNat21 and ImageNet need multiple taxonomy levels.
+- `DatasetSpec.leaf_parent` currently models only one taxonomy parent array, so it cannot represent iNat21's four levels or ImageNet WordNet levels cleanly.
 
 Needed:
 
+- Add a dataset taxonomy API that can expose zero, one, or many named levels.
 - Add a generic multi-level taxonomy evaluation helper.
 - Recommended format: one output row per taxonomy level, with columns like:
   - `taxonomy_level`
@@ -165,8 +169,9 @@ Needed:
 
 ## Recommended Next Order
 
-1. Finish iNat21 taxonomy evaluation wiring in `building_hierarchy.py`.
-2. Add generic multi-taxonomy evaluation helper.
-3. Port ImageNet WordNet taxonomy adapter.
-4. Add cache metadata protection.
-5. Add method registry for non-selected_D1 baselines.
+1. Add the generic multi-level taxonomy data contract and evaluation helper.
+2. Wire iNat21 taxonomy evaluation through that contract and verify one row per taxonomy level.
+3. Port ImageNet WordNet taxonomy through the same contract and compare against `v14_external_wordnet_fixed_results.csv`.
+4. Add experiment script mode visibility and README sample-count/taxonomy documentation.
+5. Add cache metadata protection.
+6. Add method registry for non-selected_D1 baselines.
