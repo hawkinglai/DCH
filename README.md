@@ -77,6 +77,13 @@ ROOT=/home/haijianlai/mrfh/PCFH_torch DATA_ROOT=/home/haijianlai/mrfh/data DEVIC
 
 ## ImageNet
 
+Generate the WordNet taxonomy JSON when it is not already present:
+
+```bash
+/home/p2109416/miniconda3/envs/stc/bin/python -m nltk.downloader wordnet omw-1.4
+python scripts/generate_imagenet_wordnet_taxonomy.py /path/to/ILSVRC2012 --out-dir $DATA_ROOT/labels
+```
+
 Smoke run:
 
 ```bash
