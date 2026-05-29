@@ -13,6 +13,7 @@ DATA_ROOT/
     cifar100_val.npy
     imagenet_train.npy
     imagenet_val.npy
+    imagenet_wordnet_taxonomy.json
     inat21_family_train_labels.npy
     inat21_family_val_labels.npy
   representations/

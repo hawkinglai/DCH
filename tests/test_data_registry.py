@@ -30,7 +30,8 @@ def test_imagenet_and_inat21_dataset_specs_are_registered():
 
     assert imagenet.num_classes == 1000
     assert imagenet.default_k_grid[-1] == 1000
-    assert imagenet.taxonomy_parent_arrays(Path("unused")) == {}
+    # assert imagenet.taxonomy_parent_arrays(Path("unused")) == {}
+    assert callable(imagenet.load_taxonomy)  #update
 
     assert inat21.num_classes == 1103
     assert inat21.default_k_grid[-1] == 1103

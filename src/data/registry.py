@@ -6,8 +6,7 @@ from typing import Callable
 
 import numpy as np
 
-from . import cifar, inat21
-from .generic import load_labels_by_stem, load_rep_by_stem
+from . import cifar, imagenet, inat21  #update
 
 
 def _load_cifar100_taxonomy(_data_root: Path) -> dict[str, np.ndarray]:
@@ -18,12 +17,12 @@ def _load_empty_taxonomy(_data_root: Path) -> dict[str, np.ndarray]:
     return {}
 
 
-def _load_imagenet_labels(data_root):
-    return load_labels_by_stem(data_root, "imagenet")
-
-
-def _load_imagenet_rep(rep_name, data_root):
-    return load_rep_by_stem(rep_name, data_root, "imagenet")
+# def _load_imagenet_labels(data_root):
+#     return load_labels_by_stem(data_root, "imagenet")
+#
+#
+# def _load_imagenet_rep(rep_name, data_root):
+#     return load_rep_by_stem(rep_name, data_root, "imagenet")
 
 
 @dataclass(frozen=True)
@@ -82,10 +81,14 @@ _DATASETS = {
     "imagenet": DatasetSpec(
         name="imagenet",
         num_classes=1000,
-        default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1000),
-        load_labels=_load_imagenet_labels,
-        load_rep=_load_imagenet_rep,
-        load_taxonomy=_load_empty_taxonomy,
+        # default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1000),
+        default_k_grid=(2, 4, 8, 14, 16, 20, 32, 50, 64, 100, 128, 256, 512, 1000),  #update
+        # load_labels=_load_imagenet_labels,
+        load_labels=imagenet.load_labels,  #update
+        # load_rep=_load_imagenet_rep,
+        load_rep=imagenet.load_rep,  #update
+        # load_taxonomy=_load_empty_taxonomy,
+        load_taxonomy=imagenet.load_taxonomy,  #update
     ),
     "inat21": DatasetSpec(
         name="inat21",
