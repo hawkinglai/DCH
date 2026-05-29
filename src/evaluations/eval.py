@@ -39,3 +39,53 @@ def eval_partition_generic(y_fine: np.ndarray, pred: np.ndarray, k, method, taxo
         }
     )
     return row
+
+
+#new: evaluate one predicted partition against every named taxonomy level.
+def eval_partition_taxonomy_levels(
+    y_fine: np.ndarray,
+    pred: np.ndarray,
+    k,
+    method,
+    taxonomy_eval_labels_by_level: dict[str, np.ndarray],
+    side='val',
+):
+    base = eval_partition_generic(
+        y_fine=y_fine,
+        pred=pred,
+        k=k,
+        method=method,
+        taxonomy_eval_labels=None,
+        side=side,
+    )
+
+    rows = []
+    if not taxonomy_eval_labels_by_level:
+        rows.append(
+            {
+                **base,
+                "taxonomy_level": np.nan,
+                "K_taxonomy": np.nan,
+                "taxonomy_NMI": np.nan,
+                "taxonomy_ARI": np.nan,
+                "taxonomy_weighted_purity": np.nan,
+                "taxonomy_cluster_acc": np.nan,
+            }
+        )
+        return rows
+
+    for level, y_tax in taxonomy_eval_labels_by_level.items():
+        y_tax = np.asarray(y_tax, dtype=np.int64).reshape(-1)
+        n_tax = int(len(np.unique(y_tax)))
+        row = {
+            **base,
+            "taxonomy_level": str(level),
+            "K_taxonomy": n_tax,
+            "taxonomy_NMI": float(normalized_mutual_info_score(y_tax, pred)),
+            "taxonomy_ARI": float(adjusted_rand_score(y_tax, pred)),
+            "taxonomy_weighted_purity": weighted_purity(y_tax, pred),
+            "taxonomy_cluster_acc": clustering_acc_hungarian(y_tax, pred) if int(k) == n_tax else np.nan,
+        }
+        rows.append(row)
+
+    return rows

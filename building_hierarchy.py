@@ -24,7 +24,8 @@ if str(_SRC) not in sys.path:
 
 from data.registry import available_datasets, get_dataset
 from data.utils import sample_per_class
-from evaluations.eval import eval_partition_generic
+# from evaluations.eval import eval_partition_generic
+from evaluations.eval import eval_partition_taxonomy_levels  #update
 from evaluations.metrics import dendrogram_purity
 from models.cache_logits import build_sample_memory_cache_probs
 from models.hierarchy import fit_symmetric_score_hierarchy
@@ -44,18 +45,18 @@ def _resolve_device(device_arg: str) -> str:
     return device_arg
 
 
-def _first_taxonomy_eval_labels(dataset, y_leaf: np.ndarray, data_root: Path) -> np.ndarray | None:
-    if hasattr(dataset, "taxonomy_eval_labels_by_level"):
-        labels_by_level = dataset.taxonomy_eval_labels_by_level(y_leaf, data_root)
-        return next(iter(labels_by_level.values()), None)
-    return dataset.taxonomy_eval_labels(y_leaf)
-
-
-def _first_taxonomy_parent_array(dataset, data_root: Path) -> np.ndarray | None:
-    if hasattr(dataset, "taxonomy_parent_arrays"):
-        parents_by_level = dataset.taxonomy_parent_arrays(data_root)
-        return next(iter(parents_by_level.values()), None)
-    return dataset.leaf_parent
+# def _first_taxonomy_eval_labels(dataset, y_leaf: np.ndarray, data_root: Path) -> np.ndarray | None:
+#     if hasattr(dataset, "taxonomy_eval_labels_by_level"):
+#         labels_by_level = dataset.taxonomy_eval_labels_by_level(y_leaf, data_root)
+#         return next(iter(labels_by_level.values()), None)
+#     return dataset.taxonomy_eval_labels(y_leaf)
+#
+#
+# def _first_taxonomy_parent_array(dataset, data_root: Path) -> np.ndarray | None:
+#     if hasattr(dataset, "taxonomy_parent_arrays"):
+#         parents_by_level = dataset.taxonomy_parent_arrays(data_root)
+#         return next(iter(parents_by_level.values()), None)
+#     return dataset.leaf_parent
 
 
 def build_cache_probs(
@@ -223,34 +224,72 @@ def main():
 
     # ---- Evaluate at each K ----
     protocol_stage = "torch_full" if args.full else "torch_smoke"
-    tax_eval_labels = _first_taxonomy_eval_labels(dataset, y_val, args.data_root)
+    # tax_eval_labels = _first_taxonomy_eval_labels(dataset, y_val, args.data_root)
+    tax_eval_labels_by_level = dataset.taxonomy_eval_labels_by_level(y_val, args.data_root)  #update
     rows = []
     for col, k in enumerate(k_grid):
-        row = eval_partition_generic(
+        # row = eval_partition_generic(
+        #     y_fine=y_val,
+        #     pred=assigns[:, col],
+        #     k=int(k),
+        #     method="selected_D1",
+        #     taxonomy_eval_labels=tax_eval_labels,
+        # )
+        # row.update({
+        #     "protocol_stage": protocol_stage,
+        #     "split_seed": args.seed,
+        #     "selected_by_dev": True,
+        #     "method_family": "D1",
+        #     "representation": "dino_clip_avg",
+        #     "gamma": args.gamma,
+        # })
+        # rows.append(row)
+        tax_rows = eval_partition_taxonomy_levels(  #update
             y_fine=y_val,
             pred=assigns[:, col],
             k=int(k),
             method="selected_D1",
-            taxonomy_eval_labels=tax_eval_labels,
+            taxonomy_eval_labels_by_level=tax_eval_labels_by_level,
         )
-        row.update({
-            "protocol_stage": protocol_stage,
-            "split_seed": args.seed,
-            "selected_by_dev": True,
-            "method_family": "D1",
-            "representation": "dino_clip_avg",
-            "gamma": args.gamma,
-        })
-        rows.append(row)
+        for row in tax_rows:  #new
+            row.update({
+                "protocol_stage": protocol_stage,
+                "split_seed": args.seed,
+                "selected_by_dev": True,
+                "method_family": "D1",
+                "representation": "dino_clip_avg",
+                "gamma": args.gamma,
+            })
+            rows.append(row)
 
     df = pd.DataFrame(rows)
-    leaf_parent = _first_taxonomy_parent_array(dataset, args.data_root)
-    if leaf_parent is not None:
-        df["taxonomy_DP"] = dendrogram_purity(hierarchy.snapshots, leaf_parent)
-        taxonomy_cutoff = int(len(np.unique(leaf_parent)))
-        df["multi_cut_avg_taxonomy_NMI"] = float(df[df["K"] <= taxonomy_cutoff]["taxonomy_NMI"].mean())
+    # leaf_parent = _first_taxonomy_parent_array(dataset, args.data_root)
+    # if leaf_parent is not None:
+    #     df["taxonomy_DP"] = dendrogram_purity(hierarchy.snapshots, leaf_parent)
+    #     taxonomy_cutoff = int(len(np.unique(leaf_parent)))
+    #     df["multi_cut_avg_taxonomy_NMI"] = float(df[df["K"] <= taxonomy_cutoff]["taxonomy_NMI"].mean())
+    # else:
+    #     df["taxonomy_DP"] = np.nan
+    #     df["multi_cut_avg_taxonomy_NMI"] = np.nan
+    taxonomy_parent_arrays = dataset.taxonomy_parent_arrays(args.data_root)  #update
+    taxonomy_dp_by_level = {  #new
+        level: dendrogram_purity(hierarchy.snapshots, parent)
+        for level, parent in taxonomy_parent_arrays.items()
+    }
+    if taxonomy_dp_by_level:
+        df["taxonomy_DP"] = df["taxonomy_level"].map(taxonomy_dp_by_level)
     else:
         df["taxonomy_DP"] = np.nan
+
+    if taxonomy_parent_arrays:  #new
+        df["multi_cut_avg_taxonomy_NMI"] = np.nan
+        for level, parent in taxonomy_parent_arrays.items():
+            taxonomy_cutoff = int(len(np.unique(parent)))
+            mask = (df["taxonomy_level"] == level) & (df["K"] <= taxonomy_cutoff)
+            df.loc[df["taxonomy_level"] == level, "multi_cut_avg_taxonomy_NMI"] = float(
+                df.loc[mask, "taxonomy_NMI"].mean()
+            )
+    else:
         df["multi_cut_avg_taxonomy_NMI"] = np.nan
 
     # ---- Save results ----
@@ -270,8 +309,10 @@ def main():
     print("K summary", flush=True)
     print(
         df[
-            ["K", "K_effective", "taxonomy_NMI", "taxonomy_ARI",
-             "taxonomy_weighted_purity", "taxonomy_DP", "fine_NMI"]
+            # ["K", "K_effective", "taxonomy_NMI", "taxonomy_ARI",
+            #  "taxonomy_weighted_purity", "taxonomy_DP", "fine_NMI"]
+            ["K", "K_effective", "taxonomy_level", "K_taxonomy", "taxonomy_NMI", "taxonomy_ARI",
+             "taxonomy_weighted_purity", "taxonomy_DP", "fine_NMI"]  #update
         ].to_string(index=False),
         flush=True,
     )
