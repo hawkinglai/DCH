@@ -44,6 +44,20 @@ def _resolve_device(device_arg: str) -> str:
     return device_arg
 
 
+def _first_taxonomy_eval_labels(dataset, y_leaf: np.ndarray, data_root: Path) -> np.ndarray | None:
+    if hasattr(dataset, "taxonomy_eval_labels_by_level"):
+        labels_by_level = dataset.taxonomy_eval_labels_by_level(y_leaf, data_root)
+        return next(iter(labels_by_level.values()), None)
+    return dataset.taxonomy_eval_labels(y_leaf)
+
+
+def _first_taxonomy_parent_array(dataset, data_root: Path) -> np.ndarray | None:
+    if hasattr(dataset, "taxonomy_parent_arrays"):
+        parents_by_level = dataset.taxonomy_parent_arrays(data_root)
+        return next(iter(parents_by_level.values()), None)
+    return dataset.leaf_parent
+
+
 def build_cache_probs(
     name: str,
     x_q: np.ndarray,
@@ -209,7 +223,7 @@ def main():
 
     # ---- Evaluate at each K ----
     protocol_stage = "torch_full" if args.full else "torch_smoke"
-    tax_eval_labels = dataset.taxonomy_eval_labels(y_val)
+    tax_eval_labels = _first_taxonomy_eval_labels(dataset, y_val, args.data_root)
     rows = []
     for col, k in enumerate(k_grid):
         row = eval_partition_generic(
@@ -230,9 +244,10 @@ def main():
         rows.append(row)
 
     df = pd.DataFrame(rows)
-    if dataset.leaf_parent is not None:
-        df["taxonomy_DP"] = dendrogram_purity(hierarchy.snapshots, dataset.leaf_parent)
-        taxonomy_cutoff = int(len(np.unique(dataset.leaf_parent)))
+    leaf_parent = _first_taxonomy_parent_array(dataset, args.data_root)
+    if leaf_parent is not None:
+        df["taxonomy_DP"] = dendrogram_purity(hierarchy.snapshots, leaf_parent)
+        taxonomy_cutoff = int(len(np.unique(leaf_parent)))
         df["multi_cut_avg_taxonomy_NMI"] = float(df[df["K"] <= taxonomy_cutoff]["taxonomy_NMI"].mean())
     else:
         df["taxonomy_DP"] = np.nan

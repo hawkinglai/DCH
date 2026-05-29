@@ -10,20 +10,12 @@ from . import cifar, inat21
 from .generic import load_labels_by_stem, load_rep_by_stem
 
 
-@dataclass(frozen=True)
-class DatasetSpec:
-    name: str
-    num_classes: int
-    default_k_grid: tuple[int, ...]
-    load_labels: Callable[[Path], tuple[np.ndarray, np.ndarray]]
-    load_rep: Callable[[str, Path], tuple[np.ndarray, np.ndarray]]
-    leaf_parent: np.ndarray | None = None
+def _load_cifar100_taxonomy(_data_root: Path) -> dict[str, np.ndarray]:
+    return {"coarse": cifar.CIFAR100_FINE_TO_COARSE}
 
-    def taxonomy_eval_labels(self, y_leaf: np.ndarray) -> np.ndarray | None:
-        if self.leaf_parent is None:
-            return None
-        y_leaf = np.asarray(y_leaf, dtype=np.int64).reshape(-1)
-        return np.asarray(self.leaf_parent, dtype=np.int64)[y_leaf]
+
+def _load_empty_taxonomy(_data_root: Path) -> dict[str, np.ndarray]:
+    return {}
 
 
 def _load_imagenet_labels(data_root):
@@ -34,6 +26,50 @@ def _load_imagenet_rep(rep_name, data_root):
     return load_rep_by_stem(rep_name, data_root, "imagenet")
 
 
+@dataclass(frozen=True)
+class DatasetSpec:
+    name: str
+    num_classes: int
+    default_k_grid: tuple[int, ...]
+    load_labels: Callable[[Path], tuple[np.ndarray, np.ndarray]]
+    load_rep: Callable[[str, Path], tuple[np.ndarray, np.ndarray]]
+    load_taxonomy: Callable[[Path], dict[str, np.ndarray]] = _load_empty_taxonomy
+
+    # leaf_parent: np.ndarray | None = None
+    #
+    # def taxonomy_eval_labels(self, y_leaf: np.ndarray) -> np.ndarray | None:
+    #     if self.leaf_parent is None:
+    #         return None
+    #     y_leaf = np.asarray(y_leaf, dtype=np.int64).reshape(-1)
+    #     return np.asarray(self.leaf_parent, dtype=np.int64)[y_leaf]
+
+    def taxonomy_parent_arrays(self, data_root) -> dict[str, np.ndarray]:
+        parents_by_level = self.load_taxonomy(data_root)
+        out = {}
+        for level, parent in parents_by_level.items():
+            key = str(level)
+            val = np.asarray(parent, dtype=np.int64).reshape(-1)
+            out[key] = val
+        return out
+
+    def taxonomy_eval_labels_by_level(
+        self,
+        y_leaf: np.ndarray,
+        data_root,
+    ) -> dict[str, np.ndarray]:
+        """Return per-sample taxonomy labels for every available taxonomy level."""
+        y_leaf = np.asarray(y_leaf, dtype=np.int64).reshape(-1)
+        labels_by_level = {}
+        for level, parent in self.taxonomy_parent_arrays(data_root).items():
+            if parent.shape != (self.num_classes,):
+                raise ValueError(
+                    f"[{self.name}]: invalid taxonomy parent array for level "
+                    f"{level!r}: expected shape ({self.num_classes},), got {parent.shape}"
+                )
+            labels_by_level[level] = parent[y_leaf]
+        return labels_by_level
+
+
 _DATASETS = {
     "cifar100": DatasetSpec(
         name="cifar100",
@@ -41,7 +77,7 @@ _DATASETS = {
         default_k_grid=(2, 4, 8, 16, 20, 50, 100),
         load_labels=cifar.load_labels,
         load_rep=cifar.load_rep,
-        leaf_parent=cifar.CIFAR100_FINE_TO_COARSE,
+        load_taxonomy=_load_cifar100_taxonomy,
     ),
     "imagenet": DatasetSpec(
         name="imagenet",
@@ -49,6 +85,7 @@ _DATASETS = {
         default_k_grid=(2, 4, 8, 16, 32, 64, 128, 256, 512, 1000),
         load_labels=_load_imagenet_labels,
         load_rep=_load_imagenet_rep,
+        load_taxonomy=_load_empty_taxonomy,
     ),
     "inat21": DatasetSpec(
         name="inat21",
@@ -56,6 +93,7 @@ _DATASETS = {
         default_k_grid=(3, 13, 51, 273, 1103),
         load_labels=inat21.load_labels,
         load_rep=inat21.load_rep,
+        load_taxonomy=inat21.load_taxonomy,
     ),
 }
 
