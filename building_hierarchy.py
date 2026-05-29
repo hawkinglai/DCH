@@ -94,6 +94,7 @@ def build_cache_probs(
         dtype=dtype,
     )
     probs = probs_tensor.detach().cpu().to(torch.float32).contiguous()
+    cache_path.parent.mkdir(parents=True, exist_ok=True)  #update: full runs can outlive temporary cache dirs.
     np.save(cache_path, probs.numpy())
 
     del probs_tensor
