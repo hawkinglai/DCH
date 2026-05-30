@@ -11,13 +11,15 @@ context.
 - ImageNet full selected_D1 fine metrics match the old `v14_external_wordnet_fixed_results.csv` on overlapping cuts.
 - iNat21 data on the server is family-level: 1103 family leaves, with taxonomy levels `order`, `class`, `phylum`, and `kingdom`.
 - Source `v28_source_row_construction_ablation` latest remote commit is output/report-only. Its result is diagnostic: source-row variants remove iNat21 full zero-row collapse but are not main-method replacements.
-- Latest local test result after adding the iNat21 adapter: `12 passed`.
+# - Latest local test result after adding the iNat21 adapter: `12 passed`.
+- Latest local test result after ImageNet WordNet generator and script visibility work: `23 passed`. #update
 
 ## TODOs
 
 ### 1. iNat21 Taxonomy Adapter
 
-Status: **partially done**
+# Status: **partially done**
+Status: **done** #update
 
 Done:
 
@@ -31,26 +33,27 @@ Done:
 - Changed default iNat21 `k_grid` to taxonomy-aligned cuts: `3, 13, 51, 273, 1103`.
 - Added `tests/test_data_inat21.py`.
 
-Still needed:
+# Still needed:
 
-- After the generic multi-level taxonomy contract exists, wire `building_hierarchy.py` / dataset registry to call `inat21.load_taxonomy()`.
-- Emit one row per taxonomy level (`order`, `class`, `phylum`, `kingdom`), matching the old iNat21 scripts.
+- After the generic multi-level taxonomy contract exists, wire `building_hierarchy.py` / dataset registry to call `inat21.load_taxonomy()`. Done. #update
+- Emit one row per taxonomy level (`order`, `class`, `phylum`, `kingdom`), matching the old iNat21 scripts. Done. #update
 - Do not port v28 `label_source` / `hybrid_zero_backoff` source-row variants into the main torch baseline path; keep them as diagnostic appendix material unless explicitly requested.
 
 ### 2. ImageNet WordNet Taxonomy Adapter
 
-Status: **not started**
+# Status: **not started**
+Status: **done** #update
 
 Problem:
 
 - ImageNet selected_D1 fine metrics match the old code, but `taxonomy_*` columns are `NaN`.
 - The torch dataset adapter does not yet expose WordNet taxonomy.
 
-Needed:
+# Needed:
 
-- Port or reuse the old ImageNet WordNet taxonomy generation/loading logic.
-- Add ImageNet parent mapping to the dataset adapter.
-- Compare against old `v14_external_wordnet_fixed_results.csv`.
+- Port or reuse the old ImageNet WordNet taxonomy generation/loading logic. Done. #update
+- Add ImageNet parent mapping to the dataset adapter. Done. #update
+- Compare against old `v14_external_wordnet_fixed_results.csv`. Smoke and data consistency verified on server; full comparison remains a separate long run. #update
 
 ### 3. Representation Path Cleanup
 
@@ -67,16 +70,17 @@ Still needed:
 
 ### 4. Experiment Script Mode Visibility
 
-Status: **not started**
+# Status: **not started**
+Status: **done** #update
 
 Problem:
 
 - Users can confuse smoke mode and full mode.
 - Example: ImageNet without `FULL=1` runs `20 * 1000 = 20000` train samples.
 
-Needed:
+# Needed:
 
-- Make `exps/cifar.sh`, `exps/imagenet.sh`, and `exps/inat21.sh` print:
+- Make `exps/cifar.sh`, `exps/imagenet.sh`, and `exps/inat21.sh` print: Done. #update
   - mode: `smoke` or `full`
   - `PER_CLASS_TRAIN`
   - `PER_CLASS_VAL`
@@ -85,7 +89,8 @@ Needed:
 
 ### 5. Multi-Taxonomy Evaluation
 
-Status: **not started**
+# Status: **not started**
+Status: **done** #update
 
 Problem:
 
@@ -94,10 +99,10 @@ Problem:
 - iNat21 and ImageNet need multiple taxonomy levels.
 - `DatasetSpec.leaf_parent` currently models only one taxonomy parent array, so it cannot represent iNat21's four levels or ImageNet WordNet levels cleanly.
 
-Needed:
+# Needed:
 
-- Add a dataset taxonomy API that can expose zero, one, or many named levels.
-- Add a generic multi-level taxonomy evaluation helper.
+- Add a dataset taxonomy API that can expose zero, one, or many named levels. Done. #update
+- Add a generic multi-level taxonomy evaluation helper. Done. #update
 - Recommended format: one output row per taxonomy level, with columns like:
   - `taxonomy_level`
   - `K_taxonomy`
@@ -162,15 +167,17 @@ Needed:
 - Add expected key metrics for known-good baselines.
 - Document taxonomy availability:
   - CIFAR-100: available
-  - ImageNet: fine metrics available, WordNet pending
-  - iNat21: adapter added, taxonomy evaluation wiring pending
+  # - ImageNet: fine metrics available, WordNet pending
+  - ImageNet: fine and WordNet taxonomy metrics available #update
+  # - iNat21: adapter added, taxonomy evaluation wiring pending
+  - iNat21: adapter and multi-level taxonomy evaluation available #update
 - Document strict representation path behavior.
 
 ## Recommended Next Order
 
-1. Add the generic multi-level taxonomy data contract and evaluation helper.
-2. Wire iNat21 taxonomy evaluation through that contract and verify one row per taxonomy level.
-3. Port ImageNet WordNet taxonomy through the same contract and compare against `v14_external_wordnet_fixed_results.csv`.
-4. Add experiment script mode visibility and README sample-count/taxonomy documentation.
-5. Add cache metadata protection.
-6. Add method registry for non-selected_D1 baselines.
+# 1. Add the generic multi-level taxonomy data contract and evaluation helper.
+# 2. Wire iNat21 taxonomy evaluation through that contract and verify one row per taxonomy level.
+# 3. Port ImageNet WordNet taxonomy through the same contract and compare against `v14_external_wordnet_fixed_results.csv`.
+# 4. Add experiment script mode visibility and README sample-count/taxonomy documentation.
+1. Add cache metadata protection. #update
+2. Add method registry for non-selected_D1 baselines. #update

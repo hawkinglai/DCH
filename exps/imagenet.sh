@@ -28,7 +28,18 @@ if [[ "$FULL" == "1" ]]; then
   fi
 fi
 
+MODE="smoke" #add
+EXPECTED_TRAIN_SAMPLES="20000" #add
+EXPECTED_VAL_SAMPLES="5000" #add
+if [[ "$FULL" == "1" ]]; then #add
+  MODE="full" #add
+  EXPECTED_TRAIN_SAMPLES="1281167" #add
+  EXPECTED_VAL_SAMPLES="50000" #add
+fi #add
+
 mkdir -p "$OUT_DIR"
+
+echo "experiment dataset=imagenet mode=${MODE} FULL=${FULL} PER_CLASS_TRAIN=${PER_CLASS_TRAIN} PER_CLASS_VAL=${PER_CLASS_VAL} expected_train=${EXPECTED_TRAIN_SAMPLES} expected_val=${EXPECTED_VAL_SAMPLES} OUT_DIR=${OUT_DIR}" #add
 
 args=(
   "$ROOT/building_hierarchy.py"

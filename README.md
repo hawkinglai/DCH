@@ -55,6 +55,8 @@ export GAMMA=5
 
 ## CIFAR-100
 
+Default runs are smoke runs. Use `FULL=1` for full data. #add
+
 Smoke run:
 
 ```bash
@@ -68,6 +70,8 @@ Full run:
 cd $ROOT
 FULL=1 bash exps/cifar.sh
 ```
+
+CIFAR-100 smoke uses `PER_CLASS_TRAIN=20`, `PER_CLASS_VAL=5`, so it samples 2,000 train and 500 validation examples. Full uses 50,000 train and 10,000 validation examples. #add
 
 Local CPU example:
 
@@ -84,6 +88,8 @@ Generate the WordNet taxonomy JSON when it is not already present:
 python scripts/generate_imagenet_wordnet_taxonomy.py /path/to/ILSVRC2012 --out-dir $DATA_ROOT/labels
 ```
 
+Default runs are smoke runs. Use `FULL=1` for full data. #add
+
 Smoke run:
 
 ```bash
@@ -98,7 +104,11 @@ cd $ROOT
 FULL=1 MEMORY_BATCH_SIZE=65536 BLOCK_SIZE=512 bash exps/imagenet.sh
 ```
 
+ImageNet smoke uses `PER_CLASS_TRAIN=20`, `PER_CLASS_VAL=5`, so it samples 20,000 train and 5,000 validation examples. Full uses 1,281,167 train and 50,000 validation examples. #add
+
 ## iNaturalist21
+
+Default runs are smoke runs. Use `FULL=1` for full data. #add
 
 Smoke run:
 
@@ -113,6 +123,8 @@ Full run:
 cd $ROOT
 FULL=1 MEMORY_BATCH_SIZE=65536 BLOCK_SIZE=512 bash exps/inat21.sh
 ```
+
+iNat21 smoke uses `PER_CLASS_TRAIN=20`, `PER_CLASS_VAL=5`, so it samples 22,060 train and 5,515 validation examples. Full uses 2,686,843 train and 100,000 validation examples. #add
 
 ## Gamma Sweeps
 

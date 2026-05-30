@@ -28,7 +28,18 @@ if [[ "$FULL" == "1" ]]; then
   fi
 fi
 
+MODE="smoke" #add
+EXPECTED_TRAIN_SAMPLES="22060" #add
+EXPECTED_VAL_SAMPLES="5515" #add
+if [[ "$FULL" == "1" ]]; then #add
+  MODE="full" #add
+  EXPECTED_TRAIN_SAMPLES="2686843" #add
+  EXPECTED_VAL_SAMPLES="100000" #add
+fi #add
+
 mkdir -p "$OUT_DIR"
+
+echo "experiment dataset=inat21 mode=${MODE} FULL=${FULL} PER_CLASS_TRAIN=${PER_CLASS_TRAIN} PER_CLASS_VAL=${PER_CLASS_VAL} expected_train=${EXPECTED_TRAIN_SAMPLES} expected_val=${EXPECTED_VAL_SAMPLES} OUT_DIR=${OUT_DIR}" #add
 
 args=(
   "$ROOT/building_hierarchy.py"
