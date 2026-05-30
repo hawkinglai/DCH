@@ -8,6 +8,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib  #add
 import json
 import sys
 import time
@@ -59,12 +60,84 @@ def _resolve_device(device_arg: str) -> str:
 #     return dataset.leaf_parent
 
 
+def _hash_array(array: np.ndarray) -> str:  #add
+    """Hash array dtype, shape, and raw bytes for strict cache identity."""
+    arr = np.ascontiguousarray(np.asarray(array))
+    digest = hashlib.sha256()
+    digest.update(str(arr.dtype).encode("utf-8"))
+    digest.update(json.dumps(list(arr.shape), sort_keys=True).encode("utf-8"))
+    digest.update(arr.view(np.uint8))
+    return digest.hexdigest()
+
+
+def _cache_metadata_path(cache_path: Path) -> Path:  #add
+    return cache_path.with_suffix(".meta.json")
+
+
+def _build_cache_metadata(  #add
+    *,
+    dataset_name: str,
+    split: str,
+    query_rep: str,
+    memory_rep: str,
+    gamma: float,
+    compute_dtype: torch.dtype,  #add
+    num_classes: int,
+    leave_one_out: bool,
+    x_q: np.ndarray,
+    x_m: np.ndarray,
+    y_m: np.ndarray,
+    query_indices: np.ndarray,
+    memory_indices: np.ndarray,
+) -> dict:
+    return {
+        "dataset": str(dataset_name),
+        "split": str(split),
+        "query_rep": str(query_rep),
+        "memory_rep": str(memory_rep),
+        "gamma": float(gamma),
+        "compute_dtype": str(compute_dtype),  #add
+        "num_classes": int(num_classes),
+        "leave_one_out": bool(leave_one_out),
+        "query_shape": list(np.asarray(x_q).shape),
+        "memory_shape": list(np.asarray(x_m).shape),
+        "memory_label_shape": list(np.asarray(y_m).shape),
+        "memory_label_hash": _hash_array(y_m),
+        "query_index_hash": _hash_array(query_indices),
+        "memory_index_hash": _hash_array(memory_indices),
+        "query_feature_hash": _hash_array(x_q),
+        "memory_feature_hash": _hash_array(x_m),
+    }
+
+
+def _read_cache_metadata(meta_path: Path) -> dict | None:  #add
+    try:
+        return json.loads(meta_path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+
+
+def _cache_metadata_matches(meta_path: Path, expected_metadata: dict) -> bool:  #add
+    actual_metadata = _read_cache_metadata(meta_path)
+    return actual_metadata == expected_metadata
+
+
+def _write_cache_metadata(meta_path: Path, metadata: dict) -> None:  #add
+    meta_path.write_text(json.dumps(metadata, indent=2, sort_keys=True) + "\n")
+
+
 def build_cache_probs(
     name: str,
     x_q: np.ndarray,
     x_m: np.ndarray,
     y_m: np.ndarray,
     *,
+    dataset_name: str,  #update
+    split: str,  #update
+    query_rep: str,  #update
+    memory_rep: str,  #update
+    query_indices: np.ndarray,  #update
+    memory_indices: np.ndarray,  #update
     leave_one_out: bool,
     cache_dir: Path,
     gamma: float,
@@ -76,10 +149,31 @@ def build_cache_probs(
 ) -> torch.Tensor:
     """Load cached probs from disk, or compute and cache them."""
     cache_path = cache_dir / f"{name}.npy"
+    meta_path = _cache_metadata_path(cache_path)  #add
     cache_path.parent.mkdir(parents=True, exist_ok=True)
+    expected_metadata = _build_cache_metadata(  #add
+        dataset_name=dataset_name,
+        split=split,
+        query_rep=query_rep,
+        memory_rep=memory_rep,
+        gamma=gamma,
+        compute_dtype=dtype,
+        num_classes=num_classes,
+        leave_one_out=leave_one_out,
+        x_q=x_q,
+        x_m=x_m,
+        y_m=y_m,
+        query_indices=query_indices,
+        memory_indices=memory_indices,
+    )
+    expected_cache_shape = (int(np.asarray(x_q).shape[0]), int(num_classes))  #add
 
-    if cache_path.exists():
-        return torch.from_numpy(np.load(cache_path))
+    # if cache_path.exists():
+    #     return torch.from_numpy(np.load(cache_path))
+    if cache_path.exists() and _cache_metadata_matches(meta_path, expected_metadata):  #update
+        cached = np.load(cache_path)
+        if tuple(cached.shape) == expected_cache_shape:
+            return torch.from_numpy(cached)
 
     probs_tensor = build_sample_memory_cache_probs(
         x_q,
@@ -96,6 +190,7 @@ def build_cache_probs(
     probs = probs_tensor.detach().cpu().to(torch.float32).contiguous()
     cache_path.parent.mkdir(parents=True, exist_ok=True)  #update: full runs can outlive temporary cache dirs.
     np.save(cache_path, probs.numpy())
+    _write_cache_metadata(meta_path, expected_metadata)  #add
 
     del probs_tensor
     if torch.cuda.is_available():
@@ -180,6 +275,9 @@ def main():
     print("building torch cache probabilities", flush=True)
     p_train_dino = build_cache_probs(
         "train_dino", xd_train, xd_train, y_train,
+        dataset_name=dataset.name, split="train",  #update
+        query_rep=args.dino_rep, memory_rep=args.dino_rep,  #update
+        query_indices=train_idx, memory_indices=train_idx,  #update
         leave_one_out=True, cache_dir=cache_dir,
         gamma=args.gamma, block_size=args.block_size,
         memory_batch_size=args.memory_batch_size,
@@ -188,6 +286,9 @@ def main():
     )
     p_train_clip = build_cache_probs(
         "train_clip", xc_train, xc_train, y_train,
+        dataset_name=dataset.name, split="train",  #update
+        query_rep=args.clip_rep, memory_rep=args.clip_rep,  #update
+        query_indices=train_idx, memory_indices=train_idx,  #update
         leave_one_out=True, cache_dir=cache_dir,
         gamma=args.gamma, block_size=args.block_size,
         memory_batch_size=args.memory_batch_size,
@@ -196,6 +297,9 @@ def main():
     )
     p_val_dino = build_cache_probs(
         "val_dino", xd_val, xd_train, y_train,
+        dataset_name=dataset.name, split="val",  #update
+        query_rep=args.dino_rep, memory_rep=args.dino_rep,  #update
+        query_indices=val_idx, memory_indices=train_idx,  #update
         leave_one_out=False, cache_dir=cache_dir,
         gamma=args.gamma, block_size=args.block_size,
         memory_batch_size=args.memory_batch_size,
@@ -204,6 +308,9 @@ def main():
     )
     p_val_clip = build_cache_probs(
         "val_clip", xc_val, xc_train, y_train,
+        dataset_name=dataset.name, split="val",  #update
+        query_rep=args.clip_rep, memory_rep=args.clip_rep,  #update
+        query_indices=val_idx, memory_indices=train_idx,  #update
         leave_one_out=False, cache_dir=cache_dir,
         gamma=args.gamma, block_size=args.block_size,
         memory_batch_size=args.memory_batch_size,

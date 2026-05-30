@@ -134,7 +134,7 @@ Needed:
 
 ### 7. Cache Metadata and Stale Cache Protection
 
-Status: **not started**
+Status: **done** #update
 
 Problem:
 
@@ -152,6 +152,13 @@ Needed:
   - label hash or class count
   - feature path or feature fingerprint
 - Refuse cache reuse when metadata does not match.
+
+Done: #add
+
+- `building_hierarchy.py` now writes one `.meta.json` next to every cache `.npy`.
+- Cache reuse requires exact metadata match; missing or mismatched metadata recomputes and overwrites cache.
+- Metadata covers dataset, split, reps, gamma, compute dtype, class count, leave-one-out mode, array shapes, label hash, sample index hashes, and feature hashes.
+- `tests/test_cache_metadata.py` covers reuse, gamma mismatch, label mismatch, and missing metadata.
 
 ### 8. README and Baseline Command Documentation
 
