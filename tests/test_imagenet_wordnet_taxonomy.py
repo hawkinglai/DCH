@@ -1,5 +1,6 @@
 import json
 
+import data.imagenet_wordnet_taxonomy as taxonomy_module  #update
 from data.imagenet_wordnet_taxonomy import (
     build_depth_cut_taxonomy,
     class_order_audit_from_imagenet_root,
@@ -29,7 +30,8 @@ class FakeSynset:  #add
         return self.paths
 
 
-def fake_resolver_factory():  #add
+# def fake_resolver_factory():  #add
+def fake_synset_lookup_factory():  #update
     entity = FakeSynset("entity.n.01", 1740)
     physical = FakeSynset("physical_entity.n.01", 1930)
     animal = FakeSynset("animal.n.01", 1530)
@@ -51,15 +53,16 @@ def fake_resolver_factory():  #add
     }.get
 
 
-def test_depth_cut_taxonomy_covers_classes_and_has_consistent_count():  #add
+def test_depth_cut_taxonomy_covers_classes_and_has_consistent_count(monkeypatch):  #update
     wnids = ["n02084071", "n02121620", "n02958343", "n04490000"]
+    monkeypatch.setattr(taxonomy_module, "resolve_wnid_with_nltk", fake_synset_lookup_factory())  #update
     taxonomy = build_depth_cut_taxonomy(
         wnids,
         depth=2,
         path_strategy="canonical",
         class_index_wnids=wnids,
         fine_id_order_source="test",
-        resolver=fake_resolver_factory(),
+        # resolver=fake_resolver_factory(),
     )
 
     assert taxonomy["taxonomy_name"] == "imagenet_wordnet_depth2_longest"
@@ -72,14 +75,15 @@ def test_depth_cut_taxonomy_covers_classes_and_has_consistent_count():  #add
     assert "MAX_CLUSTER_SIZE" not in json.dumps(taxonomy)
 
 
-def test_class_order_audit_reports_verified_and_mismatch(tmp_path):  #add
+def test_class_order_audit_reports_verified_and_mismatch(tmp_path, monkeypatch):  #update
     wnids = ["n02084071", "n02121620", "n02958343", "n04490000"]
+    monkeypatch.setattr(taxonomy_module, "resolve_wnid_with_nltk", fake_synset_lookup_factory())  #update
     taxonomy = build_depth_cut_taxonomy(
         wnids,
         depth=2,
         path_strategy="canonical",
         fine_id_order_source="test",
-        resolver=fake_resolver_factory(),
+        # resolver=fake_resolver_factory(),
     )
     train = tmp_path / "train"
     for wnid in wnids:
@@ -103,12 +107,13 @@ def test_load_wnid_order_can_use_explicit_file(tmp_path):  #add
     assert order.source == "wnids_file"
 
 
-def test_taxonomy_quality_summary_reports_largest_group_coverage():  #add
+def test_taxonomy_quality_summary_reports_largest_group_coverage(monkeypatch):  #update
+    monkeypatch.setattr(taxonomy_module, "resolve_wnid_with_nltk", fake_synset_lookup_factory())  #update
     taxonomy = build_depth_cut_taxonomy(
         ["n02084071", "n02121620", "n02958343", "n04490000"],
         depth=2,
         path_strategy="canonical",
-        resolver=fake_resolver_factory(),
+        # resolver=fake_resolver_factory(),
     )
 
     summary = taxonomy_quality_summary(taxonomy)

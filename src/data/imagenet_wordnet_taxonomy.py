@@ -4,23 +4,24 @@ from collections import defaultdict
 from dataclasses import dataclass
 import json
 from pathlib import Path
-from typing import Callable, Iterable, Protocol
+from typing import Iterable  #update
 
 import numpy as np
 import pandas as pd
 
 
-class SynsetLike(Protocol):  #add
-    def name(self) -> str: ...
+# class SynsetLike(Protocol):  #add
+#     def name(self) -> str: ...
+#
+#     def definition(self) -> str: ...
+#
+#     def offset(self) -> int: ...
+#
+#     def hypernym_paths(self) -> list[list["SynsetLike"]]: ...
+# SynsetLike = Any  #update
 
-    def definition(self) -> str: ...
 
-    def offset(self) -> int: ...
-
-    def hypernym_paths(self) -> list[list["SynsetLike"]]: ...
-
-
-SynsetResolver = Callable[[str], SynsetLike | None]  #add
+# SynsetResolver = Callable[[str], SynsetLike | None]  #add
 
 
 @dataclass(frozen=True)
@@ -29,15 +30,15 @@ class WnidOrder:  #add
     source: str
 
 
-def wnid_from_synset(synset: SynsetLike) -> str:  #add
+def wnid_from_synset(synset) -> str:  #update
     return f"n{int(synset.offset()):08d}"
 
 
-def synset_name_sequence(path: Iterable[SynsetLike]) -> tuple[str, ...]:  #add
+def synset_name_sequence(path: Iterable) -> tuple[str, ...]:  #update
     return tuple(s.name() for s in path)
 
 
-def canonical_path(paths: list[list[SynsetLike]], strategy: str) -> list[SynsetLike]:  #add
+def canonical_path(paths: list[list], strategy: str) -> list:  #update
     if not paths:
         raise ValueError("synset has no hypernym paths")
     normalized = [list(path) for path in paths]
@@ -65,7 +66,7 @@ def taxonomy_name_for(depth: int, strategy: str) -> str:  #add
     return f"imagenet_wordnet_depth{int(depth)}_{suffix}"
 
 
-def resolve_wnid_with_nltk(wnid: str) -> SynsetLike | None:  #add
+def resolve_wnid_with_nltk(wnid: str):  #update
     try:
         from nltk.corpus import wordnet as wn
     except ImportError as exc:
@@ -133,7 +134,7 @@ def build_depth_cut_taxonomy(  #add
     path_strategy: str = "canonical",
     class_index_wnids: list[str] | None = None,
     fine_id_order_source: str = "unknown",
-    resolver: SynsetResolver = resolve_wnid_with_nltk,
+    # resolver: SynsetResolver = resolve_wnid_with_nltk,
 ) -> dict:
     groups: dict[str, list[dict]] = defaultdict(list)
     super_meta: dict[str, dict] = {}
@@ -141,7 +142,8 @@ def build_depth_cut_taxonomy(  #add
     short_path_count = 0
 
     for fine_id, wnid in enumerate(wnids):
-        synset = resolver(wnid)
+        # synset = resolver(wnid)
+        synset = resolve_wnid_with_nltk(wnid)  #update
         fine_name = synset.name() if synset is not None else ""
         if synset is None:
             unknown_count += 1
