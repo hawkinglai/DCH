@@ -27,7 +27,7 @@ from data.registry import available_datasets, get_dataset
 from data.utils import sample_per_class
 # from evaluations.eval import eval_partition_generic
 from evaluations.eval import eval_partition_taxonomy_levels  #update
-from evaluations.metrics import dendrogram_purity
+from evaluations.metrics import dendrogram_purity, official_dendrogram_purity  #update
 from models.cache_logits import build_sample_memory_cache_probs
 from models.hierarchy import fit_symmetric_score_hierarchy
 
@@ -371,6 +371,11 @@ def main():
             rows.append(row)
 
     df = pd.DataFrame(rows)
+    official_dp_by_k = {  #add
+        int(k): official_dendrogram_purity(hierarchy.snapshots, y_val, assigns[:, col], int(k))
+        for col, k in enumerate(k_grid)
+    }
+    df["official_DP"] = df["K"].map(official_dp_by_k)  #add
     # leaf_parent = _first_taxonomy_parent_array(dataset, args.data_root)
     # if leaf_parent is not None:
     #     df["taxonomy_DP"] = dendrogram_purity(hierarchy.snapshots, leaf_parent)
@@ -420,7 +425,7 @@ def main():
             # ["K", "K_effective", "taxonomy_NMI", "taxonomy_ARI",
             #  "taxonomy_weighted_purity", "taxonomy_DP", "fine_NMI"]
             ["K", "K_effective", "taxonomy_level", "K_taxonomy", "taxonomy_NMI", "taxonomy_ARI",
-             "taxonomy_weighted_purity", "taxonomy_DP", "fine_NMI"]  #update
+             "taxonomy_LP", "taxonomy_DP", "fine_LP", "fine_NMI"]  #update
         ].to_string(index=False),
         flush=True,
     )
