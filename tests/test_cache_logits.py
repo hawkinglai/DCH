@@ -1,7 +1,11 @@
 import numpy as np
 import torch
 
-from models.cache_logits import build_sample_memory_cache_logits, build_sample_memory_cache_probs
+from models.cache_logits import (
+    build_sample_memory_cache_logits,
+    build_sample_memory_cache_probs,
+    build_sample_memory_cache_probs_gamma_grid,
+)
 
 
 def _l2_normalize_rows(x, eps=1e-12):
@@ -57,3 +61,30 @@ def test_sample_memory_cache_probs_are_row_normalized():
     y = np.array([0, 1, 2], dtype=np.int64)
     probs = build_sample_memory_cache_probs(f, f, y, gamma=2.0, k=3)
     np.testing.assert_allclose(probs.sum(dim=1).numpy(), np.ones(3), rtol=1e-6, atol=1e-6)
+
+
+def test_gamma_grid_matches_independent_numpy_references_with_leave_one_out():
+    f = np.array(
+        [[1.0, 0.0], [0.8, 0.2], [0.0, 1.0], [0.2, 0.8]],
+        dtype=np.float64,
+    )
+    y = np.array([0, 0, 1, 1], dtype=np.int64)
+    gammas = [1.0, 3.0, 5.0]
+
+    actual = build_sample_memory_cache_probs_gamma_grid(
+        f,
+        f,
+        y,
+        gammas,
+        k=2,
+        block_size=2,
+        memory_batch_size=2,
+        leave_one_out=True,
+        device="cpu",
+        dtype=torch.float64,
+    )
+
+    for gamma in gammas:
+        expected = _numpy_sample_memory_cache_logits(f, f, y, gamma, k=2, leave_one_out=True)
+        expected /= expected.sum(axis=1, keepdims=True)
+        np.testing.assert_allclose(actual[gamma].numpy(), expected, rtol=1e-6, atol=1e-7)

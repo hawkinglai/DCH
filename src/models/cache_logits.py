@@ -106,6 +106,83 @@ def build_sample_memory_cache_probs(*args, **kwargs):
     return normalize_cache_logits(logits, dim=1)
 
 
+def build_sample_memory_cache_probs_gamma_grid(
+    f_q: np.array,
+    f_m: np.array,
+    y_m: np.array,
+    gammas,
+    k=None,
+    block_size=512,
+    memory_batch_size=65536,
+    leave_one_out=False,
+    device="cpu",
+    dtype=torch.float32,
+):
+    """Build exact cache probabilities for several gammas while reusing similarities.
+
+    Query features stay on CPU and are streamed by block. This keeps full-data
+    audits feasible while computing the expensive query-memory similarities
+    only once for the entire gamma grid.
+    """
+    gammas = tuple(float(gamma) for gamma in gammas)
+    if not gammas or len(set(gammas)) != len(gammas):
+        raise ValueError("gammas must be a non-empty sequence of unique values")
+
+    f_q_np = np.asarray(f_q)
+    f_m_tensor = F.normalize(
+        torch.from_numpy(np.asarray(f_m)).to(device=device, dtype=dtype),
+        p=2,
+        dim=-1,
+        eps=1e-12,
+    )
+    y_m_tensor = torch.from_numpy(np.asarray(y_m)).to(device=device, dtype=torch.long).reshape(-1)
+    if f_q_np.ndim != 2 or f_m_tensor.ndim != 2:
+        raise ValueError("f_q and f_m must be 2D arrays")
+    if f_m_tensor.shape[0] != y_m_tensor.shape[0]:
+        raise ValueError("f_m and y_m must have the same number of rows")
+    if f_q_np.shape[1] != f_m_tensor.shape[1]:
+        raise ValueError("f_q and f_m must have the same feature dimension")
+
+    k = int(k or (int(y_m_tensor.max().item()) + 1))
+    outputs = {
+        gamma: torch.empty((f_q_np.shape[0], k), device="cpu", dtype=torch.float32)
+        for gamma in gammas
+    }
+    same_aligned = bool(leave_one_out and f_q_np.shape[0] == f_m_tensor.shape[0])
+
+    with torch.no_grad():
+        for q_start in range(0, f_q_np.shape[0], int(block_size)):
+            q_end = min(q_start + int(block_size), f_q_np.shape[0])
+            q_block = F.normalize(
+                torch.from_numpy(np.asarray(f_q_np[q_start:q_end])).to(device=device, dtype=dtype),
+                p=2,
+                dim=-1,
+                eps=1e-12,
+            )
+            block_logits = {
+                gamma: torch.zeros((q_end - q_start, k), device=device, dtype=dtype)
+                for gamma in gammas
+            }
+            for m_start in range(0, f_m_tensor.shape[0], int(memory_batch_size)):
+                m_end = min(m_start + int(memory_batch_size), f_m_tensor.shape[0])
+                sim = q_block @ f_m_tensor[m_start:m_end].T
+                labels = y_m_tensor[m_start:m_end].view(1, -1).expand(q_end - q_start, -1)
+                for gamma in gammas:
+                    affinity = torch.exp(-gamma * (1.0 - sim))
+                    if same_aligned:
+                        lo = max(q_start, m_start)
+                        hi = min(q_end, m_end)
+                        if lo < hi:
+                            rows = torch.arange(lo, hi, device=device) - q_start
+                            cols = torch.arange(lo, hi, device=device) - m_start
+                            affinity[rows, cols] = 0.0
+                    block_logits[gamma].scatter_add_(1, labels, affinity)
+            for gamma in gammas:
+                probs = normalize_cache_logits(block_logits[gamma], dim=1)
+                outputs[gamma][q_start:q_end] = probs.to(device="cpu", dtype=torch.float32)
+    return outputs
+
+
 def build_prototype_cache_logits(
     f_q: np.array,
     f_m: np.array,
