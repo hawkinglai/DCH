@@ -254,7 +254,8 @@ def run_inat(args: argparse.Namespace) -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     dataset = get_dataset("inat21")
     parents = dataset.taxonomy_parent_arrays(args.data_root)
-    leaf = np.arange(dataset.num_classes, dtype=np.int64)
+    _, y_val = dataset.load_labels(args.data_root)
+    truth = {level: parents[level][y_val] for level in INAT_LEVELS}
     rows = []
     table8 = []
     source_complete = []
@@ -265,7 +266,8 @@ def run_inat(args: argparse.Namespace) -> None:
             p = load_average(cache_dir, "train", gamma)
             q, pi, counts = hard_q_pi(p)
             hierarchy = fit_symmetric_score_hierarchy(dch_score(q, pi), list(INAT_LEVELS.values()), "DCH")
-            assigns = hierarchy.assign_from_leaf(leaf, list(INAT_LEVELS.values()))
+            p_val = load_average(cache_dir, "val", gamma)
+            assigns = hierarchy.assign_from_leaf(p_val.argmax(axis=1), list(INAT_LEVELS.values()))
             zero_pct = float(np.mean(counts == 0) * 100.0)
             for col, (level, k) in enumerate(INAT_LEVELS.items()):
                 pred = assigns[:, col]
@@ -277,13 +279,13 @@ def run_inat(args: argparse.Namespace) -> None:
                     "K_eff": int(len(np.unique(pred))),
                     "zero_source_rows_pct": zero_pct,
                     "selection_rule": "gamma=5 main; flat-cache selected and best-over-gamma are diagnostics",
-                    "notes": "Class-level taxonomy agreement; exact hard-source DCH.",
-                    **metrics(parents[level], pred),
+                    "notes": "Held-out validation-sample taxonomy agreement; exact hard-source DCH.",
+                    **metrics(truth[level], pred),
                 }
                 rows.append(row)
                 if regime == "mpf300":
                     table8.append(row)
-            del p
+            del p, p_val
     pd.DataFrame(rows).to_csv(args.out_dir / "gamma_grid_hard_source.csv", index=False)
     pd.DataFrame(table8).to_csv(args.out_dir / "mpf300_table8_dch_gamma.csv", index=False)
     pd.DataFrame(source_complete, columns=list(pd.DataFrame(rows).columns)).to_csv(
