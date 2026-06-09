@@ -143,20 +143,32 @@ def write_inat(args: argparse.Namespace) -> None:
         if regime not in set(data["regime"]):
             continue
         part = data[data["regime"] == regime]
+        g5 = part[part["gamma"] == 5]
+        g20 = part[part["gamma"] == 20]
         lines.append(
-            f"- {regime}: zero source rows remain `{part.zero_source_rows_pct.iloc[0]:.2f}%`; "
-            f"minimum/maximum NMI over all gamma/levels are `{part.NMI.min():.3f}`/`{part.NMI.max():.3f}`."
+            f"- {regime}: zero source rows fall from `{g5.zero_source_rows_pct.iloc[0]:.2f}%` at gamma=5 "
+            f"to `{g20.zero_source_rows_pct.iloc[0]:.2f}%` at gamma=20."
+        )
+        lines.append(
+            f"- {regime}: gamma=20 order/class/phylum/kingdom NMI = "
+            + "/".join(
+                f"`{float(g20[g20.taxonomy_level == level].NMI.iloc[0]):.3f}`"
+                for level in ("order", "class", "phylum", "kingdom")
+            )
+            + "."
         )
     lines += [
-        "- Recommendation: keep gamma=5 for the main iNat long-tail audit and add the fixed-grid robustness table to the appendix.",
-        "- Do not update the mpf300 Table-8 DCH row from per-level best-over-gamma values. A single flat-selected gamma may be reported separately.",
+        "- The blanket claim that random315k/full collapse across reasonable gamma is not supported: gamma=15-20 recovers order/class, and full gamma=20 also recovers phylum. Kingdom remains collapsed, and random315k phylum remains collapsed.",
+        "- Recommendation: keep gamma=5 only as the fixed historical operating point in the main long-tail audit, and add the fixed-grid robustness table to the appendix with the scale-dependence stated explicitly.",
+        "- Do not update the five-seed mpf300 Table-8 DCH row from this seed-0 audit. If the paper adopts the flat-selected gamma=20 policy, first run all five mpf300 seeds at gamma=20.",
     ]
     (args.inat_dir / "gamma_audit_report.md").write_text("\n".join(lines) + "\n")
     (args.inat_dir / "recommendation_for_paper.md").write_text(
         "# Recommendation for paper\n\n"
-        "Keep gamma=5 in the main iNaturalist21 long-tail audit. Report the fixed gamma grid in the appendix, "
-        "because taxonomy-reference-wise selection would hide the source-row starvation failure mode. "
-        "Do not replace Table-8-style DCH values with per-level best-over-gamma diagnostics.\n"
+        "Keep gamma=5 only as a clearly labeled fixed historical operating point in the main iNaturalist21 long-tail audit. "
+        "Report the fixed gamma grid in the appendix: high gamma recovers order/class under severe long tails, while kingdom "
+        "and random315k phylum remain collapsed, so the failure is scale-dependent rather than universal. "
+        "Do not replace the five-seed Table-8-style row until gamma=20 has also been run over all five seeds.\n"
     )
 
 
