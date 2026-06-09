@@ -1,0 +1,18 @@
+{
+  "M": 10,
+  "T": 6000,
+  "alignment": "Hungarian bijection from train TURTLE cluster IDs to ImageNet class IDs; logits reordered before L2H",
+  "batch_size": 10000,
+  "feature_backbone": "frozen DINOv2 + CLIP-ViT/L14, separate TURTLE heads averaged",
+  "l2h": "official Algorithm 1 sum source aggregation and mean destination aggregation",
+  "references": {
+    "artifact_organism": 2,
+    "bird_subtree": 8,
+    "entity13": 13,
+    "entity30": 30,
+    "living17": 17,
+    "nonliving26": 26
+  },
+  "seed": 0,
+  "turtle_gamma": 10.0
+}

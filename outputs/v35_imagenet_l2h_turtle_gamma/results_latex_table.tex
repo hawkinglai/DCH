@@ -1,0 +1,16 @@
+\begin{tabular}{lcccccc}
+\toprule
+Method & Artifact/Org & Entity-13 & Entity-30 & Living-17 & Nonliving-26 & Bird subtree \\
+\midrule
+Cache-L2H ($P$) & 0.003 & 0.447 & 0.627 & 0.707 & 0.727 & 0.481 \\
+Cache-L2H ($\log P$) & 0.361 & 0.214 & 0.491 & 0.719 & 0.730 & 0.329 \\
+Raw & 0.843 & 0.721 & 0.803 & 0.939 & 0.806 & 0.720 \\
+Log-Lift & 0.864 & \textbf{0.755} & 0.827 & 0.939 & \textbf{0.810} & \textbf{0.745} \\
+Centroid Linkage & 0.003 & 0.421 & 0.587 & \textbf{0.946} & 0.611 & 0.453 \\
+Confusion-Cache & 0.000 & 0.489 & 0.676 & 0.918 & 0.749 & 0.222 \\
+Confusion-Centroid & 0.003 & 0.551 & 0.758 & 0.945 & 0.786 & 0.643 \\
+DCH & \textbf{0.889} & 0.732 & \textbf{0.834} & 0.916 & 0.802 & 0.738 \\
+L2H-TURTLE & 0.697 & 0.656 & 0.735 & 0.894 & 0.765 & 0.535 \\
+\bottomrule
+\end{tabular}
+% cache-derived rows use flat-cache-selected gamma=20; gamma-independent rows are unchanged.
