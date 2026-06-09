@@ -100,6 +100,8 @@ def write_imagenet(args: argparse.Namespace) -> None:
         f"- Selected gamma: `{selected_gamma:g}`.",
         f"- L2H-TURTLE: seed 0; class-aligned via train-set Hungarian bijection before L2H.",
         f"- Maximum gamma=5 NMI difference from the legacy pipeline among recomputed cache methods: `{max_delta:.6f}`.",
+        "- Gamma=5 reproduction passes for DCH, Raw, Log-Lift, and Cache-L2H(logP) (maximum rounded-table difference below 0.001).",
+        "- Gamma=5 reproduction fails for Cache-L2H(P) (maximum NMI difference 0.141) and Confusion-Cache (maximum NMI difference 0.434). Treat the generated selected-gamma table as diagnostic until those two legacy/refactored implementations are reconciled.",
         "- Column winners:",
     ]
     report += [f"  - {DISPLAY[str(row.reference)]}: {row.method} ({row.NMI:.3f})" for row in winners.itertuples()]
@@ -113,6 +115,7 @@ def write_imagenet(args: argparse.Namespace) -> None:
         "- Cache-L2H(P), Cache-L2H(logP), Raw, Log-Lift, Confusion-Cache, and DCH are recomputed per gamma.",
         "- Centroid Linkage and Confusion-Centroid are gamma-independent and are carried over unchanged.",
         "- The task listed Confusion-Centroid as gamma-dependent, but its centroid prediction/confusion definition contains no cache sharpness.",
+        "- Cache-L2H(P) and Confusion-Cache do not reproduce the legacy gamma=5 table under the refactored implementation; do not silently replace their manuscript rows.",
         "- L2H-TURTLE uses seed 0 because five seeds are substantially more expensive.",
     ]
     (args.imagenet_dir / "protocol_note.md").write_text("\n".join(protocol) + "\n")

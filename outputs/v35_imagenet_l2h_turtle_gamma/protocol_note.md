@@ -6,4 +6,5 @@
 - Cache-L2H(P), Cache-L2H(logP), Raw, Log-Lift, Confusion-Cache, and DCH are recomputed per gamma.
 - Centroid Linkage and Confusion-Centroid are gamma-independent and are carried over unchanged.
 - The task listed Confusion-Centroid as gamma-dependent, but its centroid prediction/confusion definition contains no cache sharpness.
+- Cache-L2H(P) and Confusion-Cache do not reproduce the legacy gamma=5 table under the refactored implementation; do not silently replace their manuscript rows.
 - L2H-TURTLE uses seed 0 because five seeds are substantially more expensive.
