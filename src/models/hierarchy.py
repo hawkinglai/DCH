@@ -31,7 +31,8 @@ def fit_from_distance(dist_np, k_grid, method_name, linkage_method):
     k = int(dist_np.shape[0])
     z_link = linkage(squareform(dist_np, checks=False), method=linkage_method)
     snapshots = {}
-    for k_cut in k_grid:
+    # Store all levels (k..2) so dendrogram_purity can find exact LCAs
+    for k_cut in range(k, 1, -1):
         labels = fcluster(z_link, t=int(k_cut), criterion="maxclust") - 1
         snapshots[int(k_cut)] = [
             tuple(int(c) for c in np.flatnonzero(labels == group_id))

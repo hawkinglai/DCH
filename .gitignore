@@ -1,6 +1,12 @@
-/outputs/
+/data
+/outputs/**/*.npy
+/outputs/**/*.pt
+/outputs/**/*.meta.json
+/outputs/revision/
+/outputs/arxiv_outputs/
+/paper/
+/tests/
 /__pycache__/
 *.pyc
 .DS_Store
-/data
 /.claude/
