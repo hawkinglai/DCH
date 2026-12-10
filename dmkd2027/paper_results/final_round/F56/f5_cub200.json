@@ -1,0 +1,45 @@
+{
+ "name": "cub200",
+ "K": 200,
+ "encoders": {
+  "0": {
+   "kernel": "mean",
+   "empty_sum_rate": 0.06,
+   "delta": [
+    0.8853251504398514
+   ],
+   "cls": {
+    "DCH": 0.8771839214944571,
+    "plain UPGMA": 0.8878202687531801,
+    "mean-centered UPGMA": 0.8844563308711375,
+    "mean-centered Ward": 0.8555518569450751
+   },
+   "k2max": {
+    "DCH": 193,
+    "plain UPGMA": 176,
+    "mean-centered UPGMA": 157,
+    "mean-centered Ward": 166
+   }
+  },
+  "1": {
+   "kernel": "sum",
+   "empty_sum_rate": 0.0,
+   "delta": [
+    0.2210309991483017
+   ],
+   "cls": {
+    "DCH": 0.7950645936723582,
+    "plain UPGMA": 0.8185651691110742,
+    "mean-centered UPGMA": 0.8282544481997693,
+    "mean-centered Ward": 0.8010675974281745
+   },
+   "k2max": {
+    "DCH": 148,
+    "plain UPGMA": 157,
+    "mean-centered UPGMA": 157,
+    "mean-centered Ward": 157
+   }
+  }
+ },
+ "seconds": 1.414156198501587
+}

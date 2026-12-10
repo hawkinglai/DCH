@@ -1,0 +1,45 @@
+{
+ "name": "20ng",
+ "K": 20,
+ "encoders": {
+  "0": {
+   "kernel": "sum",
+   "empty_sum_rate": 0.05,
+   "delta": [
+    0.2984283864201396
+   ],
+   "cls": {
+    "DCH": 0.7108289753826964,
+    "plain UPGMA": 0.7108289753826964,
+    "mean-centered UPGMA": 0.7108289753826964,
+    "mean-centered Ward": 0.7971634222194742
+   },
+   "k2max": {
+    "DCH": 18,
+    "plain UPGMA": 18,
+    "mean-centered UPGMA": 13,
+    "mean-centered Ward": 13
+   }
+  },
+  "1": {
+   "kernel": "sum",
+   "empty_sum_rate": 0.0,
+   "delta": [
+    0.12347540318615347
+   ],
+   "cls": {
+    "DCH": 0.6770486590620843,
+    "plain UPGMA": 0.7130225718704656,
+    "mean-centered UPGMA": 0.7108289753826964,
+    "mean-centered Ward": 0.7971634222194742
+   },
+   "k2max": {
+    "DCH": 13,
+    "plain UPGMA": 18,
+    "mean-centered UPGMA": 13,
+    "mean-centered Ward": 13
+   }
+  }
+ },
+ "seconds": 1.9860148429870605
+}

@@ -1,0 +1,200 @@
+[
+ {
+  "set": "20ng",
+  "encoder": "first",
+  "kernel": "sum",
+  "DCH": 0.7108289753826964,
+  "plain UPGMA": 0.7108289753826964,
+  "mean-centered UPGMA": 0.7108289753826964,
+  "mean-centered Ward": 0.7971634222194742
+ },
+ {
+  "set": "20ng",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.6770486590620843,
+  "plain UPGMA": 0.7130225718704656,
+  "mean-centered UPGMA": 0.7108289753826964,
+  "mean-centered Ward": 0.7971634222194742
+ },
+ {
+  "set": "aircraft",
+  "encoder": "first",
+  "kernel": "mean",
+  "DCH": 0.6197702950155577,
+  "plain UPGMA": 0.67050083896112,
+  "mean-centered UPGMA": 0.6688959428343092,
+  "mean-centered Ward": 0.6902774984896265
+ },
+ {
+  "set": "aircraft",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.7481735184716996,
+  "plain UPGMA": 0.730812665262786,
+  "mean-centered UPGMA": 0.7328315868528102,
+  "mean-centered Ward": 0.7710568499343925
+ },
+ {
+  "set": "cifar100",
+  "encoder": "first",
+  "kernel": "sum",
+  "DCH": 0.8511563382973617,
+  "plain UPGMA": 0.6796511202388095,
+  "mean-centered UPGMA": 0.7813972999725701,
+  "mean-centered Ward": 0.8485014739453467
+ },
+ {
+  "set": "cifar100",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.8552164120559318,
+  "plain UPGMA": 0.7891508119870649,
+  "mean-centered UPGMA": 0.8274995297346825,
+  "mean-centered Ward": 0.8307737117618251
+ },
+ {
+  "set": "cub200",
+  "encoder": "first",
+  "kernel": "mean",
+  "DCH": 0.8771839214944571,
+  "plain UPGMA": 0.8878202687531801,
+  "mean-centered UPGMA": 0.8844563308711375,
+  "mean-centered Ward": 0.8555518569450751
+ },
+ {
+  "set": "cub200",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.7950645936723582,
+  "plain UPGMA": 0.8185651691110742,
+  "mean-centered UPGMA": 0.8282544481997693,
+  "mean-centered Ward": 0.8010675974281745
+ },
+ {
+  "set": "dbpedia",
+  "encoder": "first",
+  "kernel": "mean",
+  "DCH": 0.5585018507924582,
+  "plain UPGMA": 0.5594093102240618,
+  "mean-centered UPGMA": 0.5498084161722214,
+  "mean-centered Ward": 0.5674499258424628
+ },
+ {
+  "set": "dbpedia",
+  "encoder": "second",
+  "kernel": "mean",
+  "DCH": 0.5609802210785011,
+  "plain UPGMA": 0.5351670390224044,
+  "mean-centered UPGMA": 0.5523719402524334,
+  "mean-centered Ward": 0.5591128825260503
+ },
+ {
+  "set": "domainnet",
+  "encoder": "first",
+  "kernel": "sum",
+  "DCH": 0.61653844128183,
+  "plain UPGMA": 0.15102884370735592,
+  "mean-centered UPGMA": 0.6511233818603464,
+  "mean-centered Ward": 0.5963196880048225
+ },
+ {
+  "set": "domainnet",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.6748178474258631,
+  "plain UPGMA": 0.589249182718482,
+  "mean-centered UPGMA": 0.6999942660022104,
+  "mean-centered Ward": 0.7018144468435904
+ },
+ {
+  "set": "nabirds",
+  "encoder": "first",
+  "kernel": "mean",
+  "DCH": 0.7358986208281777,
+  "plain UPGMA": 0.8015839690059925,
+  "mean-centered UPGMA": 0.7558057800238674,
+  "mean-centered Ward": 0.6936746569338293
+ },
+ {
+  "set": "nabirds",
+  "encoder": "second",
+  "kernel": "mean",
+  "DCH": 0.7572291487786633,
+  "plain UPGMA": 0.8247679141004942,
+  "mean-centered UPGMA": 0.750762773816375,
+  "mean-centered Ward": 0.7591180313474961
+ },
+ {
+  "set": "places365",
+  "encoder": "first",
+  "kernel": "sum",
+  "DCH": 0.30166541946765973,
+  "plain UPGMA": 0.22068736673902706,
+  "mean-centered UPGMA": 0.5099341455235414,
+  "mean-centered Ward": 0.47320487342496476
+ },
+ {
+  "set": "places365",
+  "encoder": "second",
+  "kernel": "sum",
+  "DCH": 0.4742148152474419,
+  "plain UPGMA": 0.1269949837827947,
+  "mean-centered UPGMA": 0.4772866643239151,
+  "mean-centered Ward": 0.43018430727338375
+ },
+ {
+  "set": "wos",
+  "encoder": "first",
+  "kernel": "mean",
+  "DCH": 0.5412555147160868,
+  "plain UPGMA": 0.6396381331394485,
+  "mean-centered UPGMA": 0.6024576865815597,
+  "mean-centered Ward": 0.7111892245248678
+ },
+ {
+  "set": "wos",
+  "encoder": "second",
+  "kernel": "mean",
+  "DCH": 0.5246140751900121,
+  "plain UPGMA": 0.5682743816332982,
+  "mean-centered UPGMA": 0.596689426066822,
+  "mean-centered Ward": 0.6537346064113974
+ },
+ {
+  "set": "imnet",
+  "encoder": "dinov2",
+  "kernel": "sum",
+  "DCH": 0.7345375849555749,
+  "plain UPGMA": 0.6447587853814579,
+  "mean-centered UPGMA": 0.69064876602931,
+  "mean-centered Ward": 0.6103676186358287
+ },
+ {
+  "set": "imnet",
+  "encoder": "clipvitL14",
+  "kernel": "sum",
+  "DCH": 0.8159487985443608,
+  "plain UPGMA": 0.7785838216970646,
+  "mean-centered UPGMA": 0.78310005217588,
+  "mean-centered Ward": 0.7892243876221099
+ },
+ {
+  "set": "inat",
+  "encoder": "dinov2",
+  "kernel": "mean",
+  "DCH": 0.7568525593158872,
+  "plain UPGMA": 0.7057088353602441,
+  "mean-centered UPGMA": 0.7157701523325852,
+  "mean-centered Ward": 0.7080468722892707
+ },
+ {
+  "set": "inat",
+  "encoder": "clipvitL14",
+  "kernel": "mean",
+  "DCH": 0.7376481790090667,
+  "plain UPGMA": 0.740012437725943,
+  "mean-centered UPGMA": 0.7353327249374626,
+  "mean-centered Ward": 0.7314673934720567
+ }
+]

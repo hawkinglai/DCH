@@ -1,0 +1,349 @@
+{
+ "spec": "F10: the Table 4 audit on DBpedia Classes (K=219, L1 = 9 groups). Frozen DCH (run_dch_v3, kappa=4, LOO over the 240,942\ntraining texts, BGE + E5). Census = every DCH merge whose two sides each lie in one L1 group and the groups differ\n(pure cross-L1 merges), in merge order. For the 7 earliest: class names per side, residual Rhat (row-l2) and masked\nreassignment Q between the sides (mean, max, both directions), LOO top-1 confusion counts both directions, and for the\nequal-backbone mean-centered UPGMA and Ward centroid trees the first merge containing both sides (direct merge if that\ncluster is exactly the union). Usage: python f10_dbpedia_audit.py GPU\n",
+ "kernel": "mean",
+ "active": 219,
+ "n_pure_cross_l1_merges": 33,
+ "background_cross_l1": {
+  "Rhat_mean": 0.01431896762414425,
+  "Q_mean": 0.004205884977153871,
+  "C_mean": 0.23564272149826468,
+  "Rhat_q99": 0.2040006093359887,
+  "n_pairs": 30542
+ },
+ "earliest": [
+  {
+   "rank": 2,
+   "of": 218,
+   "height": 0.06351980369298282,
+   "side_a": {
+    "l1": "Agent",
+    "classes": [
+     "FormulaOneRacer"
+    ]
+   },
+   "side_b": {
+    "l1": "Event",
+    "classes": [
+     "GrandPrix"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.713052671585229,
+    "b_to_a_mean": 0.7507100860485046,
+    "a_to_b_max": 0.713052671585229,
+    "b_to_a_max": 0.7507100860485046
+   },
+   "Q": {
+    "a_to_b_mean": 0.020532611377272744,
+    "b_to_a_mean": 0.025350301746689605,
+    "a_to_b_max": 0.020532611377272744,
+    "b_to_a_max": 0.025350301746689605
+   },
+   "C_loo_top1": {
+    "a_to_b": 18,
+    "b_to_a": 0
+   },
+   "bb_mc": {
+    "lca_rank": 16,
+    "of": 218,
+    "lca_height": 0.11877765705151633,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   },
+   "bb_mc_ward": {
+    "lca_rank": 16,
+    "of": 218,
+    "lca_height": 0.6503392742311755,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   }
+  },
+  {
+   "rank": 5,
+   "of": 218,
+   "height": 0.11270884634119982,
+   "side_a": {
+    "l1": "Agent",
+    "classes": [
+     "Airline"
+    ]
+   },
+   "side_b": {
+    "l1": "Place",
+    "classes": [
+     "Airport"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.7108582816780785,
+    "b_to_a_mean": 0.6760196801040697,
+    "a_to_b_max": 0.7108582816780785,
+    "b_to_a_max": 0.6760196801040697
+   },
+   "Q": {
+    "a_to_b_mean": 0.016841157633399193,
+    "b_to_a_mean": 0.017782133818400703,
+    "a_to_b_max": 0.016841157633399193,
+    "b_to_a_max": 0.017782133818400703
+   },
+   "C_loo_top1": {
+    "a_to_b": 0,
+    "b_to_a": 4
+   },
+   "bb_mc": {
+    "lca_rank": 46,
+    "of": 218,
+    "lca_height": 0.24460487154784438,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   },
+   "bb_mc_ward": {
+    "lca_rank": 42,
+    "of": 218,
+    "lca_height": 0.8050620379567354,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   }
+  },
+  {
+   "rank": 6,
+   "of": 218,
+   "height": 0.14798100814380266,
+   "side_a": {
+    "l1": "Species",
+    "classes": [
+     "Grape"
+    ]
+   },
+   "side_b": {
+    "l1": "Agent",
+    "classes": [
+     "Winery"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.5726062079547625,
+    "b_to_a_mean": 0.7591396997471362,
+    "a_to_b_max": 0.5726062079547625,
+    "b_to_a_max": 0.7591396997471362
+   },
+   "Q": {
+    "a_to_b_mean": 0.018121353107319493,
+    "b_to_a_mean": 0.019483097910517697,
+    "a_to_b_max": 0.018121353107319493,
+    "b_to_a_max": 0.019483097910517697
+   },
+   "C_loo_top1": {
+    "a_to_b": 0,
+    "b_to_a": 10
+   },
+   "bb_mc": {
+    "lca_rank": 51,
+    "of": 218,
+    "lca_height": 0.25389704481886977,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   },
+   "bb_mc_ward": {
+    "lca_rank": 46,
+    "of": 218,
+    "lca_height": 0.815324723151646,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   }
+  },
+  {
+   "rank": 10,
+   "of": 218,
+   "height": 0.20455831143099268,
+   "side_a": {
+    "l1": "Agent",
+    "classes": [
+     "PublicTransitSystem"
+    ]
+   },
+   "side_b": {
+    "l1": "Place",
+    "classes": [
+     "RailwayLine"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.6327029793831309,
+    "b_to_a_mean": 0.6106099322920298,
+    "a_to_b_max": 0.6327029793831309,
+    "b_to_a_max": 0.6106099322920298
+   },
+   "Q": {
+    "a_to_b_mean": 0.0184373601895138,
+    "b_to_a_mean": 0.018882819456886784,
+    "a_to_b_max": 0.0184373601895138,
+    "b_to_a_max": 0.018882819456886784
+   },
+   "C_loo_top1": {
+    "a_to_b": 150,
+    "b_to_a": 145
+   },
+   "bb_mc": {
+    "lca_rank": 2,
+    "of": 218,
+    "lca_height": 0.012241960174941391,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   },
+   "bb_mc_ward": {
+    "lca_rank": 2,
+    "of": 218,
+    "lca_height": 0.48195650092096975,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   }
+  },
+  {
+   "rank": 13,
+   "of": 218,
+   "height": 0.23301445271831422,
+   "side_a": {
+    "l1": "Place",
+    "classes": [
+     "GolfCourse"
+    ]
+   },
+   "side_b": {
+    "l1": "Event",
+    "classes": [
+     "GolfTournament"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.6410178943038856,
+    "b_to_a_mean": 0.5578167251376512,
+    "a_to_b_max": 0.6410178943038856,
+    "b_to_a_max": 0.5578167251376512
+   },
+   "Q": {
+    "a_to_b_mean": 0.01721633953894336,
+    "b_to_a_mean": 0.01894271398799688,
+    "a_to_b_max": 0.01721633953894336,
+    "b_to_a_max": 0.01894271398799688
+   },
+   "C_loo_top1": {
+    "a_to_b": 1,
+    "b_to_a": 14
+   },
+   "bb_mc": {
+    "lca_rank": 48,
+    "of": 218,
+    "lca_height": 0.2513521711426996,
+    "lca_cluster_size": 3,
+    "direct_merge": false
+   },
+   "bb_mc_ward": {
+    "lca_rank": 58,
+    "of": 218,
+    "lca_height": 0.8535337154790402,
+    "lca_cluster_size": 3,
+    "direct_merge": false
+   }
+  },
+  {
+   "rank": 14,
+   "of": 218,
+   "height": 0.23506490514933132,
+   "side_a": {
+    "l1": "Event",
+    "classes": [
+     "HorseRace"
+    ]
+   },
+   "side_b": {
+    "l1": "Place",
+    "classes": [
+     "Racecourse"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.6184821927023694,
+    "b_to_a_mean": 0.5771474727885574,
+    "a_to_b_max": 0.6184821927023694,
+    "b_to_a_max": 0.5771474727885574
+   },
+   "Q": {
+    "a_to_b_mean": 0.02502724314078711,
+    "b_to_a_mean": 0.01731836698246059,
+    "a_to_b_max": 0.02502724314078711,
+    "b_to_a_max": 0.01731836698246059
+   },
+   "C_loo_top1": {
+    "a_to_b": 9,
+    "b_to_a": 1
+   },
+   "bb_mc": {
+    "lca_rank": 84,
+    "of": 218,
+    "lca_height": 0.3431902012183069,
+    "lca_cluster_size": 5,
+    "direct_merge": false
+   },
+   "bb_mc_ward": {
+    "lca_rank": 64,
+    "of": 218,
+    "lca_height": 0.8800486563931565,
+    "lca_cluster_size": 3,
+    "direct_merge": false
+   }
+  },
+  {
+   "rank": 17,
+   "of": 218,
+   "height": 0.2491885097027403,
+   "side_a": {
+    "l1": "Place",
+    "classes": [
+     "ArtificialSatellite"
+    ]
+   },
+   "side_b": {
+    "l1": "Agent",
+    "classes": [
+     "Astronaut"
+    ]
+   },
+   "Rhat": {
+    "a_to_b_mean": 0.5674486088122414,
+    "b_to_a_mean": 0.6061051959927339,
+    "a_to_b_max": 0.5674486088122414,
+    "b_to_a_max": 0.6061051959927339
+   },
+   "Q": {
+    "a_to_b_mean": 0.016651200115140704,
+    "b_to_a_mean": 0.014137713652831722,
+    "a_to_b_max": 0.016651200115140704,
+    "b_to_a_max": 0.014137713652831722
+   },
+   "C_loo_top1": {
+    "a_to_b": 35,
+    "b_to_a": 1
+   },
+   "bb_mc": {
+    "lca_rank": 88,
+    "of": 218,
+    "lca_height": 0.3459466261893651,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   },
+   "bb_mc_ward": {
+    "lca_rank": 74,
+    "of": 218,
+    "lca_height": 0.910762741494101,
+    "lca_cluster_size": 2,
+    "direct_merge": true
+   }
+  }
+ ],
+ "frozen_check_end": {
+  "ok": true,
+  "report": "PREREGISTRATION.md: OK\nrun_confirmation.py: OK\ndch_v3/__init__.py: OK\ndch_v3/core.py: OK\ndch_v3/baselines.py: OK\ndch_v3/eval_stats.py: OK\ntests/test_frozen_v3.py: OK"
+ },
+ "seconds": 61.07280206680298
+}

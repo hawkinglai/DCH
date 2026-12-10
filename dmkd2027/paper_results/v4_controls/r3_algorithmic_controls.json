@@ -1,0 +1,1020 @@
+{
+ "spec": "R3 algorithmic controls",
+ "r3a": {
+  "definition": "R3a Centroid-Softmax + DCH (Algorithm 1 verbatim after the top-1 mask)",
+  "results": {
+   "cifar100|loo50k|plain": {
+    "deltas": [
+     0.5386208097377408,
+     0.07924572707262384
+    ],
+    "gammas": [
+     7.426374784790871,
+     50.4759076326506
+    ],
+    "active": 100,
+    "K": 100,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 2.4722546926314592e-11,
+     "col_err": 2.3418766925686896e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 55,
+    "k2_sizes": [
+     55,
+     45
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.0311739444732666,
+    "eval": {
+     "primary": 0.8569510527994784
+    },
+    "loo_top1_acc": 0.91286
+   },
+   "cifar100|val10k|plain": {
+    "deltas": [
+     0.538764388501756,
+     0.07938027555545574
+    ],
+    "gammas": [
+     7.424395682727948,
+     50.390351658650594
+    ],
+    "active": 100,
+    "K": 100,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 2.501441848795638e-11,
+     "col_err": 9.540979117872439e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 55,
+    "k2_sizes": [
+     55,
+     45
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.02531743049621582,
+    "eval": {
+     "primary": 0.8394722695010968
+    }
+   },
+   "cifar100|loo50k|mc": {
+    "deltas": [
+     0.5846305201473941,
+     0.2904700279260309
+    ],
+    "gammas": [
+     6.841928127514691,
+     13.770783955095748
+    ],
+    "active": 100,
+    "K": 100,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 4,
+     "row_err": 1.43383568906863e-13,
+     "col_err": 1.6479873021779667e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 54,
+    "k2_sizes": [
+     54,
+     46
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.025429487228393555,
+    "eval": {
+     "primary": 0.8321331912743888
+    },
+    "loo_top1_acc": 0.88008
+   },
+   "cifar100|val10k|mc": {
+    "deltas": [
+     0.5836119414226958,
+     0.29085044058570464
+    ],
+    "gammas": [
+     6.853869354093456,
+     13.752772703197346
+    ],
+    "active": 100,
+    "K": 100,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 4,
+     "row_err": 1.3275058136086315e-13,
+     "col_err": 2.3418766925686896e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 55,
+    "k2_sizes": [
+     55,
+     45
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.024639129638671875,
+    "eval": {
+     "primary": 0.8302534924946058
+    }
+   },
+   "imagenet|val50k|plain": {
+    "deltas": [
+     0.7932496671736303,
+     0.2520435386397706
+    ],
+    "gammas": [
+     5.042548601693218,
+     15.870273928017411
+    ],
+    "active": 999,
+    "K": 1000,
+    "empties": 1,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 1.5882206574197033e-16,
+     "col_err": 3.903127820947816e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 593,
+    "k2_sizes": [
+     593,
+     407
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.5587334632873535,
+    "eval": {
+     "cls6": 0.8186474815912463,
+     "cls5": 0.8124544013531025,
+     "AO": 0.8496128827819648,
+     "per_ref": {
+      "artifact_organism": 0.8496128827819648,
+      "entity13": 0.754269175775189,
+      "entity30": 0.8512751010516286,
+      "living17": 0.9096371292576663,
+      "nonliving26": 0.806050886247469,
+      "bird_subtree": 0.7410397144335599
+     },
+     "smp6": 0.8019875727458899,
+     "smp5": 0.7998674750519795,
+     "per_ref_smp": {
+      "artifact_organism": 0.8125880612154417,
+      "entity13": 0.7421827422239886,
+      "entity30": 0.8357679573650951,
+      "living17": 0.9080878085829993,
+      "nonliving26": 0.7798003258572043,
+      "bird_subtree": 0.7334985412306108
+     },
+     "dp6": 0.7846518193213562,
+     "dp5": 0.7527946690945925,
+     "per_ref_dp": {
+      "artifact_organism": 0.9439375704551746,
+      "entity13": 0.698514179122329,
+      "entity30": 0.7219542889732941,
+      "living17": 0.9193627450980393,
+      "nonliving26": 0.5806356582868905,
+      "bird_subtree": 0.8435064739924096
+     },
+     "k2_max": 593,
+     "k2_sizes": [
+      593,
+      407
+     ],
+     "dp_leaf_set": "all K leaves"
+    },
+    "val_top1_acc": 0.80736
+   },
+   "imagenet|loo1.28M|plain": {
+    "deltas": [
+     0.8026472976309253,
+     0.25429403565157155
+    ],
+    "gammas": [
+     4.983508960668409,
+     15.729822328513901
+    ],
+    "active": 1000,
+    "K": 1000,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 1.9214773001874352e-16,
+     "col_err": 4.445228907190568e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 556,
+    "k2_sizes": [
+     556,
+     444
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.5470609664916992,
+    "eval": {
+     "cls6": 0.8147633360222059,
+     "cls5": 0.7943797191703401,
+     "AO": 0.9166814202815349,
+     "per_ref": {
+      "artifact_organism": 0.9166814202815349,
+      "entity13": 0.7006651765375638,
+      "entity30": 0.8387073824512438,
+      "living17": 0.9096371292576663,
+      "nonliving26": 0.7964389062285556,
+      "bird_subtree": 0.7264500013766709
+     },
+     "smp6": 0.7976452872563599,
+     "smp5": 0.7820767018062234,
+     "per_ref_smp": {
+      "artifact_organism": 0.8754882145070423,
+      "entity13": 0.689993999109397,
+      "entity30": 0.8231671136995162,
+      "living17": 0.9080878085829993,
+      "nonliving26": 0.7697261409721394,
+      "bird_subtree": 0.719408446667065
+     },
+     "dp6": 0.7679064786551867,
+     "dp5": 0.7279375761920116,
+     "per_ref_dp": {
+      "artifact_organism": 0.9677509909710624,
+      "entity13": 0.6481212609889214,
+      "entity30": 0.7024600983773793,
+      "living17": 0.9193627450980393,
+      "nonliving26": 0.5704599238535891,
+      "bird_subtree": 0.7992838526421288
+     },
+     "k2_max": 556,
+     "k2_sizes": [
+      556,
+      444
+     ],
+     "dp_leaf_set": "all K leaves"
+    },
+    "loo_top1_acc": 0.8249307077063334
+   },
+   "imagenet|val50k|mc": {
+    "deltas": [
+     0.8076539501621252,
+     0.47985457990244273
+    ],
+    "gammas": [
+     4.95261615348635,
+     8.335858752902231
+    ],
+    "active": 1000,
+    "K": 1000,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 3.6715828944863804e-16,
+     "col_err": 2.3852447794681098e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 595,
+    "k2_sizes": [
+     595,
+     405
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.5467939376831055,
+    "eval": {
+     "cls6": 0.8053892941243173,
+     "cls5": 0.7963984884321287,
+     "AO": 0.8503433225852612,
+     "per_ref": {
+      "artifact_organism": 0.8503433225852612,
+      "entity13": 0.7231615025622073,
+      "entity30": 0.8490230358105896,
+      "living17": 0.9157666389845709,
+      "nonliving26": 0.813425096739102,
+      "bird_subtree": 0.6806161680641732
+     },
+     "smp6": 0.7892951650609947,
+     "smp5": 0.7858391436004448,
+     "per_ref_smp": {
+      "artifact_organism": 0.8065752723637438,
+      "entity13": 0.7130002471702089,
+      "entity30": 0.8371356339201486,
+      "living17": 0.9146006390846168,
+      "nonliving26": 0.789750678096983,
+      "bird_subtree": 0.6747085197302665
+     },
+     "dp6": 0.7853989601601179,
+     "dp5": 0.7530257068011693,
+     "per_ref_dp": {
+      "artifact_organism": 0.9472652269548606,
+      "entity13": 0.6771990552112801,
+      "entity30": 0.6940785622913814,
+      "living17": 0.9245098039215688,
+      "nonliving26": 0.5964978569093939,
+      "bird_subtree": 0.8728432556722221
+     },
+     "k2_max": 595,
+     "k2_sizes": [
+      595,
+      405
+     ],
+     "dp_leaf_set": "all K leaves"
+    },
+    "val_top1_acc": 0.79482
+   },
+   "imagenet|loo1.28M|mc": {
+    "deltas": [
+     0.8173452342860869,
+     0.4809840832087101
+    ],
+    "gammas": [
+     4.893892852380566,
+     8.316283510496765
+    ],
+    "active": 1000,
+    "K": 1000,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 3.8616570878502454e-16,
+     "col_err": 2.927345865710862e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 592,
+    "k2_sizes": [
+     592,
+     408
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.551048755645752,
+    "eval": {
+     "cls6": 0.8245192467036584,
+     "cls5": 0.8183443468296648,
+     "AO": 0.8553937460736264,
+     "per_ref": {
+      "artifact_organism": 0.8553937460736264,
+      "entity13": 0.7561178357243532,
+      "entity30": 0.858404419361402,
+      "living17": 0.9385646803436966,
+      "nonliving26": 0.820804693014354,
+      "bird_subtree": 0.717830105704518
+     },
+     "smp6": 0.8069394090532377,
+     "smp5": 0.806246509982345,
+     "per_ref_smp": {
+      "artifact_organism": 0.8104039044077013,
+      "entity13": 0.7400849749127666,
+      "entity30": 0.8467970267461292,
+      "living17": 0.9378578729085045,
+      "nonliving26": 0.7960762604863735,
+      "bird_subtree": 0.7104164148579515
+     },
+     "dp6": 0.7987677515130525,
+     "dp5": 0.768242042044271,
+     "per_ref_dp": {
+      "artifact_organism": 0.9513962988569591,
+      "entity13": 0.7069648154001568,
+      "entity30": 0.7181693139341775,
+      "living17": 0.9536764705882353,
+      "nonliving26": 0.6107221406353806,
+      "bird_subtree": 0.8516774696634053
+     },
+     "k2_max": 592,
+     "k2_sizes": [
+      592,
+      408
+     ],
+     "dp_leaf_set": "all K leaves"
+    },
+    "loo_top1_acc": 0.8134934789922
+   },
+   "inat21|loo2.69M|plain": {
+    "deltas": [
+     0.6921521125386052,
+     0.21080739192670367
+    ],
+    "gammas": [
+     5.77907648844588,
+     18.974666701397137
+    ],
+    "active": 1103,
+    "K": 1103,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 1.461176464179659e-13,
+     "col_err": 3.7947076036992655e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 713,
+    "k2_sizes": [
+     713,
+     390
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.6403489112854004,
+    "eval": {
+     "per_ref": {
+      "order": 0.837068603533917,
+      "class": 0.769335689096042,
+      "phylum": 0.7005917415370126
+     },
+     "primary": 0.7689986780556571,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    },
+    "loo_top1_acc": 0.6242225541276509
+   },
+   "inat21|loo2.69M|mc": {
+    "deltas": [
+     0.7090326980570144,
+     0.4461650193790574
+    ],
+    "gammas": [
+     5.6414887648500995,
+     8.965292719646493
+    ],
+    "active": 1103,
+    "K": 1103,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 3.940416782030945e-13,
+     "col_err": 4.7704895589362195e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 712,
+    "k2_sizes": [
+     712,
+     391
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.6381175518035889,
+    "eval": {
+     "per_ref": {
+      "order": 0.8325203335184497,
+      "class": 0.7564221837490044,
+      "phylum": 0.6657182504211204
+     },
+     "primary": 0.7515535892295248,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    },
+    "loo_top1_acc": 0.6173643193889632
+   }
+  },
+  "checks": {
+   "cifar100_loo_bruteforce_maxabs_plain": 1.7508801664067875e-07,
+   "cifar100_loo_bruteforce_maxabs_mc": 5.21153735673352e-07
+  },
+  "seconds": 356.50833439826965
+ },
+ "r3b": {
+  "definition": "R3b: mask the true label (h_i = y_i) instead of the predicted top-1 (h_i = argmax_c P_ic); same P, same QI-micro + row-l2 + UPGMA",
+  "imagenet": {
+   "mask": "h_i = y_i (true label), sum kernel, kappa=4, same fused LOO P as DCH",
+   "eval": {
+    "cls6": 0.8190919421804908,
+    "cls5": 0.8106473743093853,
+    "AO": 0.8613147815360183,
+    "per_ref": {
+     "artifact_organism": 0.8613147815360183,
+     "entity13": 0.7218129166085037,
+     "entity30": 0.8248915751666643,
+     "living17": 0.9385646803436966,
+     "nonliving26": 0.79013074615167,
+     "bird_subtree": 0.7778369532763918
+    },
+    "smp6": 0.8012860194318673,
+    "smp5": 0.799368152146389,
+    "per_ref_smp": {
+     "artifact_organism": 0.8108753558592572,
+     "entity13": 0.7074426153866259,
+     "entity30": 0.8097905698558997,
+     "living17": 0.9401837390565538,
+     "nonliving26": 0.7654535002318062,
+     "bird_subtree": 0.7739703362010598
+    },
+    "dp6": 0.7762301521849061,
+    "dp5": 0.741898074250827,
+    "per_ref_dp": {
+     "artifact_organism": 0.9478905418553021,
+     "entity13": 0.6329492894690402,
+     "entity30": 0.675511834083627,
+     "living17": 0.9742647058823529,
+     "nonliving26": 0.5659025071241147,
+     "bird_subtree": 0.8608620346950006
+    },
+    "k2_max": 591,
+    "k2_sizes": [
+     591,
+     409
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "active": 1000,
+   "K": 1000,
+   "ipf": {
+    "iters": 3,
+    "row_err": 2.3310346708438345e-16,
+    "col_err": 3.577867169202165e-18,
+    "converged": true,
+    "nonexistent": false
+   },
+   "zero_residual_rows": 0,
+   "seconds_post_cache": 5.417830467224121,
+   "reference_predicted_top1": {
+    "eval": {
+     "cls6": 0.8237903077225729,
+     "cls5": 0.817348435374833,
+     "AO": 0.8559996694612719,
+     "per_ref": {
+      "artifact_organism": 0.8559996694612719,
+      "entity13": 0.7365241414352064,
+      "entity30": 0.8374286028281869,
+      "living17": 0.9385646803436966,
+      "nonliving26": 0.7963877989906837,
+      "bird_subtree": 0.7778369532763918
+     },
+     "smp6": 0.8068499256689105,
+     "smp5": 0.8063753569705809,
+     "per_ref_smp": {
+      "artifact_organism": 0.8092227691605569,
+      "entity13": 0.7217795147514905,
+      "entity30": 0.8233199264724044,
+      "living17": 0.9401837390565538,
+      "nonliving26": 0.7726232683713962,
+      "bird_subtree": 0.7739703362010598
+     },
+     "dp6": 0.7815601756512733,
+     "dp5": 0.7474836981433309,
+     "per_ref_dp": {
+      "artifact_organism": 0.9519425631909847,
+      "entity13": 0.6654982439863825,
+      "entity30": 0.690477248590583,
+      "living17": 0.9399509803921569,
+      "nonliving26": 0.5806299830525321,
+      "bird_subtree": 0.8608620346950006
+     },
+     "k2_max": 594,
+     "k2_sizes": [
+      594,
+      406
+     ],
+     "dp_leaf_set": "all K leaves"
+    },
+    "active": 998,
+    "ipf": {
+     "iters": 3,
+     "row_err": 1.6063132811730552e-16,
+     "col_err": 3.3610267347050637e-18,
+     "converged": true,
+     "nonexistent": false
+    }
+   },
+   "boot5_predicted_minus_true": {
+    "diff": 0.0067010610654477665,
+    "ci_bca": [
+     0.0009293636269188808,
+     0.014971244447112377
+    ],
+    "ci_pct": [
+     -0.0013109373725097432,
+     0.012162013730690018
+    ],
+    "p_raw": 0.0979020979020979,
+    "main": 0.817348435374833,
+    "base": 0.8106473743093853,
+    "B": 1000,
+    "seed": 0
+   },
+   "boot6_predicted_minus_true": {
+    "diff": 0.004698365542082139,
+    "ci_bca": [
+     -0.0009400837440961021,
+     0.012494495648210325
+    ],
+    "ci_pct": [
+     -0.0025930284532336228,
+     0.010410165961298627
+    ],
+    "p_raw": 0.27372627372627373,
+    "main": 0.8237903077225729,
+    "base": 0.8190919421804908,
+    "B": 1000,
+    "seed": 0
+   }
+  },
+  "results": {
+   "inat21|sum|predicted_top1": {
+    "deltas": null,
+    "gammas": null,
+    "active": 79,
+    "K": 1103,
+    "empties": 1024,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 7,
+     "row_err": 5.154861901719109e-12,
+     "col_err": 7.040537857577744e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 720,
+    "k2_sizes": [
+     720,
+     383
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.032549142837524414,
+    "eval": {
+     "per_ref": {
+      "order": 0.6541539700302108,
+      "class": 0.5996239412984882,
+      "phylum": 0.5419351287208216
+     },
+     "primary": 0.5985710133498402,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    }
+   },
+   "inat21|sum|true_label": {
+    "deltas": null,
+    "gammas": null,
+    "active": 1103,
+    "K": 1103,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 4,
+     "row_err": 9.802922000214835e-11,
+     "col_err": 6.5187655620690954e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 709,
+    "k2_sizes": [
+     709,
+     394
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.6432273387908936,
+    "eval": {
+     "per_ref": {
+      "order": 0.8231764465119875,
+      "class": 0.7577406848704119,
+      "phylum": 0.6641651631888464
+     },
+     "primary": 0.748360764857082,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    }
+   },
+   "inat21|mean|predicted_top1": {
+    "deltas": null,
+    "gammas": null,
+    "active": 1101,
+    "K": 1103,
+    "empties": 2,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 2.5042498910024644e-14,
+     "col_err": 5.5294310796760726e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 712,
+    "k2_sizes": [
+     712,
+     391
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.643505334854126,
+    "eval": {
+     "per_ref": {
+      "order": 0.8339750039818501,
+      "class": 0.7630875380339167,
+      "phylum": 0.7063048317913272
+     },
+     "primary": 0.7677891246023646,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    }
+   },
+   "inat21|mean|true_label": {
+    "deltas": null,
+    "gammas": null,
+    "active": 1103,
+    "K": 1103,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 5.009215969537656e-14,
+     "col_err": 7.26415455565288e-18,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 713,
+    "k2_sizes": [
+     713,
+     390
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.6424140930175781,
+    "eval": {
+     "per_ref": {
+      "order": 0.8343878062753252,
+      "class": 0.7715311393466079,
+      "phylum": 0.7146436255487234
+     },
+     "primary": 0.7735208570568854,
+     "primary_keys": [
+      "order",
+      "class",
+      "phylum"
+     ]
+    }
+   },
+   "scannet200|mean|predicted_top1": {
+    "deltas": [
+     0.01986790125699628
+    ],
+    "gammas": [
+     201.329770480485
+    ],
+    "active": 138,
+    "K": 183,
+    "empties": 45,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 3,
+     "row_err": 8.094964623747355e-11,
+     "col_err": 2.6237692574149207e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 151,
+    "k2_sizes": [
+     151,
+     32
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.03596663475036621,
+    "eval": {
+     "primary": 0.3852148997958981,
+     "per_ref": {
+      "wordnet": 0.3852148997958981,
+      "nyu40": 0.7574352851986499
+     }
+    }
+   },
+   "scannet200|mean|true_label": {
+    "deltas": [
+     0.01986790125699628
+    ],
+    "gammas": [
+     201.329770480485
+    ],
+    "active": 183,
+    "K": 183,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 4,
+     "row_err": 1.4157680019652452e-13,
+     "col_err": 2.7972416050126014e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 120,
+    "k2_sizes": [
+     120,
+     63
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.04909229278564453,
+    "eval": {
+     "primary": 0.32496358073032844,
+     "per_ref": {
+      "wordnet": 0.32496358073032844,
+      "nyu40": 0.692659278460224
+     }
+    }
+   },
+   "scannet200|sum|predicted_top1": {
+    "deltas": [
+     0.01986790125699628
+    ],
+    "gammas": [
+     201.329770480485
+    ],
+    "active": 19,
+    "K": 183,
+    "empties": 164,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 7,
+     "row_err": 5.673072934000729e-11,
+     "col_err": 1.7726705520137997e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 100,
+    "k2_sizes": [
+     100,
+     83
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.005553483963012695,
+    "eval": {
+     "primary": 0.3477452163342688,
+     "per_ref": {
+      "wordnet": 0.3477452163342688,
+      "nyu40": 0.6974161304140739
+     }
+    }
+   },
+   "scannet200|sum|true_label": {
+    "deltas": [
+     0.01986790125699628
+    ],
+    "gammas": [
+     201.329770480485
+    ],
+    "active": 183,
+    "K": 183,
+    "empties": 0,
+    "fallback_Q": 0,
+    "fallback_centroid": 0,
+    "ipf": {
+     "iters": 7,
+     "row_err": 4.6335887058691905e-12,
+     "col_err": 1.3471211993132393e-17,
+     "converged": true,
+     "nonexistent": false
+    },
+    "k2_max": 119,
+    "k2_sizes": [
+     119,
+     64
+    ],
+    "zero_res_rows": 0,
+    "post_cache_seconds": 0.04881167411804199,
+    "eval": {
+     "primary": 0.31222065926861386,
+     "per_ref": {
+      "wordnet": 0.31222065926861386,
+      "nyu40": 0.6299445729153752
+     }
+    }
+   }
+  },
+  "scannet200_reference": {
+   "kernel_used": "mean",
+   "empty_sum_rate": 0.8961748633879781,
+   "active": 138,
+   "primary": 0.3852148997958981,
+   "per_ref": {
+    "wordnet": 0.3852148997958981,
+    "nyu40": 0.7574352851986499
+   },
+   "delta": 0.01986790125699628,
+   "gamma": 201.329770480485
+  },
+  "inat_reproducibility": {
+   "sum": {
+    "n_equal": true,
+    "max_abs_diff_Q": 1.0913936421275139e-11
+   },
+   "mean": {
+    "n_equal": true,
+    "max_abs_diff_Q": 3.410605131648481e-13
+   }
+  }
+ },
+ "references": {
+  "cifar100_DCH_kappa4": 0.8526031405257927,
+  "imagenet_DCH": {
+   "cls6": 0.8237903077225729,
+   "cls5": 0.817348435374833,
+   "AO": 0.8559996694612719,
+   "per_ref": {
+    "artifact_organism": 0.8559996694612719,
+    "entity13": 0.7365241414352064,
+    "entity30": 0.8374286028281869,
+    "living17": 0.9385646803436966,
+    "nonliving26": 0.7963877989906837,
+    "bird_subtree": 0.7778369532763918
+   },
+   "smp5": 0.8063753569705809,
+   "dp6": 0.7815601756512733,
+   "k2_max": 594
+  },
+  "inat21_DCH_mean_kernel": 0.7677891246023646,
+  "scannet200_DCH": {
+   "kernel_used": "mean",
+   "empty_sum_rate": 0.8961748633879781,
+   "active": 138,
+   "primary": 0.3852148997958981,
+   "per_ref": {
+    "wordnet": 0.3852148997958981,
+    "nyu40": 0.7574352851986499
+   },
+   "delta": 0.01986790125699628,
+   "gamma": 201.329770480485
+  }
+ },
+ "hardware": {
+  "hostname": "ADA5880b",
+  "cpu_model": "AMD EPYC 7313 16-Core Processor",
+  "cpu_logical_cores": 64,
+  "host_ram_gib": 503.7221565246582,
+  "gpu_count": 8,
+  "gpu_names": [
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation"
+  ],
+  "gpu_total_mem_gib": [
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375
+  ],
+  "torch": "2.9.1+cu129",
+  "cuda": "12.9",
+  "numpy": "2.5.3",
+  "python": "3.12.2",
+  "note": "nvidia-smi unavailable on this host during the run (NVML driver/library version mismatch); devices queried through torch",
+  "precision": {
+   "gpu_stream_and_r3": "gpu_stream.py (gap calibration, ImageNet-1K and iNaturalist21 LOO streams, 5-fold OOF, 50k validation) and r3.py (R3a, R3b) call set_precision(): cuda.matmul.allow_tf32=False, cudnn.allow_tf32=False, allow_fp16_reduced_precision_reduction=False, allow_bf16_reduced_precision_reduction=False (work/r3a.json and work/r3b.json record False/False)",
+   "r5_trees14_build": "GPU cache probabilities through frozen dch_v3 (core.py sets allow_tf32=False); the fp16/bf16 reduced-precision-reduction flags stayed at the PyTorch default, which affects half-precision GEMMs only; every tensor in this job is float32",
+   "cpu_only": "r2_l2h.py, r_imnet.py, timing_cpu.py, r5_trees14.py metrics and assemble.py",
+   "accumulation": "cosine blocks in fp32, converted to float64 before the online max-shifted exp-sum; Q, n, pi accumulated in float64"
+  }
+ },
+ "frozen_check": {
+  "ok": true,
+  "report": "PREREGISTRATION.md: OK\nrun_confirmation.py: OK\ndch_v3/__init__.py: OK\ndch_v3/core.py: OK\ndch_v3/baselines.py: OK\ndch_v3/eval_stats.py: OK\ntests/test_frozen_v3.py: OK"
+ }
+}

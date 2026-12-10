@@ -1,0 +1,57 @@
+{
+ "spec": "F9: Places365 DINOv2 at the 224 recipe. Re-extract the 36,500 images (same parquet order as probe3_places365.py extract)\nwith Resize(256,bicubic)->CenterCrop(224), fp32, TF32 off, L2-normalised; then the frozen DCH and the 10 centroids with the\n518 features swapped for the 224 ones (CLIP unchanged). The frozen tables keep the 518 numbers; this is a recipe control.\nUsage: python f9_places224.py extract GPU | python f9_places224.py run GPU\n",
+ "cos_518_vs_224": {
+  "median": 0.9638829827308655,
+  "min": 0.4107438325881958
+ },
+ "runs": {
+  "518": {
+   "kernel": "sum",
+   "deltas": [
+    0.7219661562919308,
+    0.3235232502450326
+   ],
+   "cls": {
+    "DCH": 0.519180463396937,
+    "sc_plain": 0.08077482180146846,
+    "sc_mc": 0.5298371516116867,
+    "sc_ward": 0.47527011443982103,
+    "sc_mc_ward": 0.4811697897823919,
+    "sc_csls": 0.2776451069411344,
+    "bb_plain": 0.22903846779812384,
+    "bb_mc": 0.5498802085083323,
+    "bb_ward": 0.514599588996677,
+    "bb_mc_ward": 0.4732979518360907,
+    "bb_csls": 0.5296821833976468
+   },
+   "best_centroid": [
+    0.5498802085083323,
+    "bb_mc"
+   ]
+  },
+  "224": {
+   "kernel": "sum",
+   "deltas": [
+    0.7057682579839606,
+    0.3235232502450326
+   ],
+   "cls": {
+    "DCH": 0.5202545669165239,
+    "sc_plain": 0.08425943418126822,
+    "sc_mc": 0.5247909636438851,
+    "sc_ward": 0.5264866341784119,
+    "sc_mc_ward": 0.5004943630416205,
+    "sc_csls": 0.2704574106019166,
+    "bb_plain": 0.2261933420801642,
+    "bb_mc": 0.5287487419156384,
+    "bb_ward": 0.5086810057792314,
+    "bb_mc_ward": 0.4968446632891625,
+    "bb_csls": 0.528662855331656
+   },
+   "best_centroid": [
+    0.5287487419156384,
+    "bb_mc"
+   ]
+  }
+ }
+}

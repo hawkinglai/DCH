@@ -1,0 +1,27 @@
+__pycache__/
+*.pyc
+# outputs written by the scripts
+v3_runs/results/
+v3_runs/logs/
+v4_controls/work/
+v4_controls/results/
+final_round/F*/
+final_round/stream/
+frozen_v3/results/
+frozen_v3/logs/
+frozen_v3/data/*/
+phaseB/tfcw_standalone/feat/
+phaseB/wos/
+phaseB/feat/
+phaseB/imgfeat32/
+phaseB/work/
+phaseC/*.json
+phaseD/feat/
+phaseD/work/
+probes_20261206/places365/
+phaseA2/work/*
+!phaseA2/work/imnet_labels.npz
+smoke_02b/work/*
+!smoke_02b/work/*_par*.npy
+!smoke_02b/work/inat_yt.npy
+!smoke_02b/work/inat_idx_mpf300_*.npy
