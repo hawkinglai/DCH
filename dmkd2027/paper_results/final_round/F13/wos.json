@@ -1,0 +1,14 @@
+{
+ "name": "wos",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.6340297428146559,
+  "F13 class-mean + Global-Prior": 0.6340297428146559
+ },
+ "gate_forced_mean": {
+  "stored": 0.6340297428146559,
+  "now": 0.6340297428146559,
+  "ok": true
+ },
+ "seconds": 4.0944037437438965,
+ "frozen_check_end": true
+}

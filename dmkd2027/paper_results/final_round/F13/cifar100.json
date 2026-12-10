@@ -1,0 +1,14 @@
+{
+ "name": "cifar100",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.8526031405257927,
+  "F13 class-mean + Global-Prior": 0.8622786652586408
+ },
+ "gate_forced_mean": {
+  "stored": 0.8526031405257927,
+  "now": 0.8526031405257927,
+  "ok": true
+ },
+ "seconds": 5.516159534454346,
+ "frozen_check_end": true
+}

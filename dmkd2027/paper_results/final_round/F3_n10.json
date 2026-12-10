@@ -1,0 +1,70 @@
+{
+ "imagenet": {
+  "tests": {
+   "Mean-Prob": {
+    "median_diff": -2.4024024024016377e-05,
+    "n": 10,
+    "p_raw": 0.193359375,
+    "p_holm": 0.193359375
+   },
+   "Confusion-Sim": {
+    "median_diff": 0.5030337003670338,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   },
+   "L2H (softened)": {
+    "median_diff": 0.20114180847514185,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   },
+   "Centroid mean-centered UPGMA": {
+    "median_diff": 0.8551658324991658,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   }
+  },
+  "clean_val_top1_mean": 0.87576,
+  "clean_val_top1": [
+   0.8759,
+   0.87566,
+   0.87572
+  ]
+ },
+ "cifar": {
+  "tests": {
+   "Mean-Prob": {
+    "median_diff": 0.0,
+    "n": 10,
+    "p_raw": 0.4375,
+    "p_holm": 0.4375
+   },
+   "Confusion-Sim": {
+    "median_diff": 0.5265993265993267,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   },
+   "L2H (softened)": {
+    "median_diff": 0.07821548821548827,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   },
+   "Centroid mean-centered UPGMA": {
+    "median_diff": 0.668989898989899,
+    "n": 10,
+    "p_raw": 0.001953125,
+    "p_holm": 0.0078125
+   }
+  },
+  "clean_val_top1_mean": 0.9470666666666667,
+  "clean_val_top1": [
+   0.9472,
+   0.9466,
+   0.9474
+  ]
+ }
+}

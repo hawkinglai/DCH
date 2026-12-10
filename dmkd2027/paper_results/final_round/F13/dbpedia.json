@@ -1,0 +1,14 @@
+{
+ "name": "dbpedia",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.5643615754305483,
+  "F13 class-mean + Global-Prior": 0.5669813163839478
+ },
+ "gate_forced_mean": {
+  "stored": 0.5643615754305483,
+  "now": 0.5643615754305483,
+  "ok": true
+ },
+ "seconds": 36.68366551399231,
+ "frozen_check_end": true
+}

@@ -1,0 +1,14 @@
+{
+ "name": "20ng",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.7108289753826964,
+  "F13 class-mean + Global-Prior": 0.7108289753826964
+ },
+ "gate_forced_mean": {
+  "stored": 0.7108289753826964,
+  "now": 0.7108289753826964,
+  "ok": true
+ },
+ "seconds": 0.7630784511566162,
+ "frozen_check_end": true
+}

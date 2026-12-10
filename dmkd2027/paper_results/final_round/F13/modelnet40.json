@@ -1,0 +1,14 @@
+{
+ "name": "modelnet40",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.24087312467820532,
+  "F13 class-mean + Global-Prior": 0.24105098923258658
+ },
+ "gate_forced_mean": {
+  "stored": 0.24087312467820532,
+  "now": 0.24087312467820532,
+  "ok": true
+ },
+ "seconds": 1.2830541133880615,
+ "frozen_check_end": true
+}

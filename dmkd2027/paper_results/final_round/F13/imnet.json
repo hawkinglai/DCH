@@ -1,0 +1,14 @@
+{
+ "name": "imnet",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.8122799771111241,
+  "F13 class-mean + Global-Prior": 0.8163268113776733
+ },
+ "gate_forced_mean": {
+  "stored": 0.8122799771111241,
+  "now": 0.8122799771111241,
+  "ok": true
+ },
+ "seconds": 81.22402739524841,
+ "frozen_check_end": true
+}

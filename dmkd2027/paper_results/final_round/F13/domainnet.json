@@ -1,0 +1,14 @@
+{
+ "name": "domainnet",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.6713731609963143,
+  "F13 class-mean + Global-Prior": 0.6690034821793375
+ },
+ "gate_forced_mean": {
+  "stored": 0.6713731609963143,
+  "now": 0.6713731609963143,
+  "ok": true
+ },
+ "seconds": 95.32207679748535,
+ "frozen_check_end": true
+}

@@ -1,0 +1,14 @@
+{
+ "name": "inat",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.7677891246023646,
+  "F13 class-mean + Global-Prior": 0.7677951244369391
+ },
+ "gate_forced_mean": {
+  "stored": 0.7677891246023646,
+  "now": 0.7677891246023646,
+  "ok": true
+ },
+ "seconds": 161.82559609413147,
+ "frozen_check_end": true
+}
