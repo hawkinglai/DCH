@@ -1,0 +1,14 @@
+{
+ "name": "places365",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.5093833773757861,
+  "F13 class-mean + Global-Prior": 0.49819627794592497
+ },
+ "gate_forced_mean": {
+  "stored": 0.5093833773757861,
+  "now": 0.5093833773757861,
+  "ok": true
+ },
+ "seconds": 4.19075608253479,
+ "frozen_check_end": true
+}

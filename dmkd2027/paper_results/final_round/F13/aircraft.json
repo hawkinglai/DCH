@@ -1,0 +1,14 @@
+{
+ "name": "aircraft",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.7166130345711206,
+  "F13 class-mean + Global-Prior": 0.7137831836882436
+ },
+ "gate_forced_mean": {
+  "stored": 0.7166130345711206,
+  "now": 0.7166130345711206,
+  "ok": true
+ },
+ "seconds": 0.7117061614990234,
+ "frozen_check_end": true
+}

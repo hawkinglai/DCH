@@ -1,0 +1,14 @@
+{
+ "name": "cub200",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.8661296029871498,
+  "F13 class-mean + Global-Prior": 0.8708159260392524
+ },
+ "gate_forced_mean": {
+  "stored": 0.8661296029871498,
+  "now": 0.8661296029871498,
+  "ok": true
+ },
+ "seconds": 0.8428130149841309,
+ "frozen_check_end": true
+}

@@ -1,0 +1,14 @@
+{
+ "name": "scannet200",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.3852148997958981,
+  "F13 class-mean + Global-Prior": 0.3827600498390981
+ },
+ "gate_forced_mean": {
+  "stored": 0.3852148997958981,
+  "now": 0.3852148997958981,
+  "ok": true
+ },
+ "seconds": 2.936462163925171,
+ "frozen_check_end": true
+}

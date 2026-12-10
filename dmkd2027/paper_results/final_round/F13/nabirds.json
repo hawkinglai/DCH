@@ -1,0 +1,14 @@
+{
+ "name": "nabirds",
+ "class_nmi_primary": {
+  "F6 DCH forced mean (recomputed)": 0.7762438012163337,
+  "F13 class-mean + Global-Prior": 0.7866384054224136
+ },
+ "gate_forced_mean": {
+  "stored": 0.7762438012163337,
+  "now": 0.7762438012163337,
+  "ok": true
+ },
+ "seconds": 4.6559929847717285,
+ "frozen_check_end": true
+}
