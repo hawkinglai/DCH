@@ -1,0 +1,45 @@
+{
+ "name": "nabirds",
+ "K": 555,
+ "encoders": {
+  "0": {
+   "kernel": "mean",
+   "empty_sum_rate": 0.46126126126126127,
+   "delta": [
+    0.905136490925918
+   ],
+   "cls": {
+    "DCH": 0.7358986208281777,
+    "plain UPGMA": 0.8015839690059925,
+    "mean-centered UPGMA": 0.7558057800238674,
+    "mean-centered Ward": 0.6936746569338293
+   },
+   "k2max": {
+    "DCH": 539,
+    "plain UPGMA": 541,
+    "mean-centered UPGMA": 488,
+    "mean-centered Ward": 503
+   }
+  },
+  "1": {
+   "kernel": "mean",
+   "empty_sum_rate": 0.16576576576576577,
+   "delta": [
+    0.23126000517987477
+   ],
+   "cls": {
+    "DCH": 0.7572291487786633,
+    "plain UPGMA": 0.8247679141004942,
+    "mean-centered UPGMA": 0.750762773816375,
+    "mean-centered Ward": 0.7591180313474961
+   },
+   "k2max": {
+    "DCH": 370,
+    "plain UPGMA": 554,
+    "mean-centered UPGMA": 370,
+    "mean-centered Ward": 370
+   }
+  }
+ },
+ "seconds": 7.238537788391113
+}

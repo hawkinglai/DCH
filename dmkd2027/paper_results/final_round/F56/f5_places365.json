@@ -1,0 +1,45 @@
+{
+ "name": "places365",
+ "K": 365,
+ "encoders": {
+  "0": {
+   "kernel": "sum",
+   "empty_sum_rate": 0.0,
+   "delta": [
+    0.7219661562919308
+   ],
+   "cls": {
+    "DCH": 0.30166541946765973,
+    "plain UPGMA": 0.22068736673902706,
+    "mean-centered UPGMA": 0.5099341455235414,
+    "mean-centered Ward": 0.47320487342496476
+   },
+   "k2max": {
+    "DCH": 359,
+    "plain UPGMA": 346,
+    "mean-centered UPGMA": 186,
+    "mean-centered Ward": 231
+   }
+  },
+  "1": {
+   "kernel": "sum",
+   "empty_sum_rate": 0.0027397260273972603,
+   "delta": [
+    0.3235232502450326
+   ],
+   "cls": {
+    "DCH": 0.4742148152474419,
+    "plain UPGMA": 0.1269949837827947,
+    "mean-centered UPGMA": 0.4772866643239151,
+    "mean-centered Ward": 0.43018430727338375
+   },
+   "k2max": {
+    "DCH": 186,
+    "plain UPGMA": 364,
+    "mean-centered UPGMA": 195,
+    "mean-centered Ward": 272
+   }
+  }
+ },
+ "seconds": 6.874581575393677
+}

@@ -1,0 +1,156 @@
+{
+ "spec": "F7b: the kappa=10 sum-kernel row of Table 3B for Mean-Prob (same banks rng 700+seed, uniform 50k validation queries).\nQI-micro is recomputed as a gate against the stored exp3 values. Usage: python f7b_k10.py GPU",
+ "runs": [
+  {
+   "seed": 0,
+   "QI-micro": {
+    "mean5": 0.799823593151712,
+    "mean6": 0.8176391039377209,
+    "AO": 0.9067166578677647,
+    "collapsed_AO": false,
+    "A": 943
+   },
+   "Global-Prior": {
+    "mean5": 0.7956145093930707,
+    "mean6": 0.814131534138853,
+    "AO": 0.9067166578677647,
+    "collapsed_AO": false,
+    "A": 943
+   },
+   "Raw": {
+    "mean5": 0.7729651589682388,
+    "mean6": 0.7229935759811253,
+    "AO": 0.47313566104555765,
+    "collapsed_AO": true,
+    "A": 943
+   },
+   "Mean-Prob": {
+    "mean5": 0.7881983739551538,
+    "mean6": 0.7369816134122154,
+    "AO": 0.48089781069752296,
+    "collapsed_AO": true
+   }
+  },
+  {
+   "seed": 1,
+   "QI-micro": {
+    "mean5": 0.7677841299576564,
+    "mean6": 0.7867213213571125,
+    "AO": 0.8814072783543925,
+    "collapsed_AO": false,
+    "A": 923
+   },
+   "Global-Prior": {
+    "mean5": 0.7656681804591622,
+    "mean6": 0.7874323636940956,
+    "AO": 0.8962532798687622,
+    "collapsed_AO": false,
+    "A": 923
+   },
+   "Raw": {
+    "mean5": 0.7405032912663825,
+    "mean6": 0.7611156632308417,
+    "AO": 0.8641775230531378,
+    "collapsed_AO": false,
+    "A": 923
+   },
+   "Mean-Prob": {
+    "mean5": 0.7766981255210293,
+    "mean6": 0.719067742801404,
+    "AO": 0.430915829203277,
+    "collapsed_AO": true
+   }
+  },
+  {
+   "seed": 2,
+   "QI-micro": {
+    "mean5": 0.7786496260189544,
+    "mean6": 0.7966649412052195,
+    "AO": 0.8867415171365447,
+    "collapsed_AO": false,
+    "A": 939
+   },
+   "Global-Prior": {
+    "mean5": 0.7824339527917354,
+    "mean6": 0.7977770957059236,
+    "AO": 0.8744928102768642,
+    "collapsed_AO": false,
+    "A": 939
+   },
+   "Raw": {
+    "mean5": 0.7832184625388955,
+    "mean6": 0.7242117077183093,
+    "AO": 0.42917793361537976,
+    "collapsed_AO": true,
+    "A": 939
+   },
+   "Mean-Prob": {
+    "mean5": 0.7831994221173452,
+    "mean6": 0.7341474911888067,
+    "AO": 0.4888878365461152,
+    "collapsed_AO": true
+   }
+  },
+  {
+   "seed": 3,
+   "QI-micro": {
+    "mean5": 0.7908435668063752,
+    "mean6": 0.794644269063609,
+    "AO": 0.8136477803497777,
+    "collapsed_AO": false,
+    "A": 932
+   },
+   "Global-Prior": {
+    "mean5": 0.7937335616601373,
+    "mean6": 0.6952790869704817,
+    "AO": 0.20300671352220293,
+    "collapsed_AO": true,
+    "A": 932
+   },
+   "Raw": {
+    "mean5": 0.779545699691201,
+    "mean6": 0.801947929193335,
+    "AO": 0.9139590767040049,
+    "collapsed_AO": false,
+    "A": 932
+   },
+   "Mean-Prob": {
+    "mean5": 0.7853713703414098,
+    "mean6": 0.7329216650397566,
+    "AO": 0.47067313853149034,
+    "collapsed_AO": true
+   }
+  },
+  {
+   "seed": 4,
+   "QI-micro": {
+    "mean5": 0.8024910392328127,
+    "mean6": 0.8143739349745082,
+    "AO": 0.8737884136829858,
+    "collapsed_AO": false,
+    "A": 927
+   },
+   "Global-Prior": {
+    "mean5": 0.7958681995925772,
+    "mean6": 0.8088549019409785,
+    "AO": 0.8737884136829858,
+    "collapsed_AO": false,
+    "A": 927
+   },
+   "Raw": {
+    "mean5": 0.7937416885566702,
+    "mean6": 0.8035922607397646,
+    "AO": 0.8528451216552361,
+    "collapsed_AO": false,
+    "A": 927
+   },
+   "Mean-Prob": {
+    "mean5": 0.7937063484250759,
+    "mean6": 0.7394099079492368,
+    "AO": 0.4679277055700407,
+    "collapsed_AO": true
+   }
+  }
+ ],
+ "seconds": 35.19963026046753
+}

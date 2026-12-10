@@ -1,0 +1,581 @@
+{
+ "spec": "R1: external cache and confusion baselines on ImageNet-1K from the frozen kappa=4 fused LOO cache",
+ "formulas": {
+  "Mean-Prob": "Mbar_ab = (1/N_a) sum_{i: y_i=a} P_ib (LOO P, no top-1 mask, no debiasing), zero diagonal; S = (Mbar + Mbar^T)/2, off-diagonals / S_max, D = max(1 - S, 0), UPGMA",
+  "Mean-Prob (row-l2, diagnostic)": "same with each row of Mbar l2-normalized before symmetrization",
+  "Confusion-Sim (LOO cache)": "C_ab = #{i: y_i=a, argmax_c P_ic = b} on the LOO kappa=4 cache; Pc = C / row sums (diagonal included); S = Pc + Pc^T with zero diagonal; then the same S_max rescale and UPGMA (small_main.conf_labels, the formula of the earlier Confusion-Sim/Cache rows)",
+  "Confusion-Cache (5-fold OOF cache)": "same formula on out-of-fold kappa=4 cache top-1: the bank of each query is the other four folds (phaseA2/pcfh_split.folds, seed 0, the probe's split), with gamma_l = 4/Delta_s recomputed per fold"
+ },
+ "oof_deltas": {
+  "dinov2": [
+   0.9174841799662999,
+   0.9170030506243734,
+   0.9166471618040808,
+   0.9162556809697189,
+   0.916635691479043
+  ],
+  "clipvitL14": [
+   0.3903017766076562,
+   0.38956636559374036,
+   0.3901322567086388,
+   0.3901905937012295,
+   0.39002099520991
+  ]
+ },
+ "frozen_deltas": [
+  0.9187721087785023,
+  0.3925165674769347
+ ],
+ "accuracy": {
+  "loo_cache_top1": 0.8040130599679823,
+  "oof_cache_top1": 0.8043104450863939,
+  "val_cache_top1": 0.784,
+  "val_bb_plain_top1": 0.79754,
+  "val_bb_mc_top1": 0.8003
+ },
+ "reproducibility": {
+  "max_abs_diff_Q_vs_frozen": 1.4210854715202004e-14,
+  "max_abs_diff_pi_vs_frozen": 4.547473508864641e-13,
+  "n_equal_frozen": true,
+  "max_abs_diff_Q_extras_vs_clean": 2.1316282072803006e-14,
+  "n_equal_extras_clean": true
+ },
+ "sample_nmi_predictor": "each of these methods' own flat predictor is the kappa=4 cache top-1 on the 50k validation images (the DCH predictor)",
+ "dp_leaf_set": "all 1000 leaves (same call as the Table 1A DP6 cell)",
+ "methods": {
+  "DCH": {
+   "eval": {
+    "cls6": 0.8237903077225729,
+    "cls5": 0.817348435374833,
+    "AO": 0.8559996694612719,
+    "per_ref": {
+     "artifact_organism": 0.8559996694612719,
+     "entity13": 0.7365241414352064,
+     "entity30": 0.8374286028281869,
+     "living17": 0.9385646803436966,
+     "nonliving26": 0.7963877989906837,
+     "bird_subtree": 0.7778369532763918
+    },
+    "smp6": 0.8068499256689105,
+    "smp5": 0.8063753569705809,
+    "per_ref_smp": {
+     "artifact_organism": 0.8092227691605569,
+     "entity13": 0.7217795147514905,
+     "entity30": 0.8233199264724044,
+     "living17": 0.9401837390565538,
+     "nonliving26": 0.7726232683713962,
+     "bird_subtree": 0.7739703362010598
+    },
+    "dp6": 0.7815601756512733,
+    "dp5": 0.7474836981433309,
+    "per_ref_dp": {
+     "artifact_organism": 0.9519425631909847,
+     "entity13": 0.6654982439863825,
+     "entity30": 0.690477248590583,
+     "living17": 0.9399509803921569,
+     "nonliving26": 0.5806299830525321,
+     "bird_subtree": 0.8608620346950006
+    },
+    "k2_max": 594,
+    "k2_sizes": [
+     594,
+     406
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "active": 998,
+   "ipf": {
+    "iters": 3,
+    "row_err": 1.6063132811730552e-16,
+    "col_err": 3.3610267347050637e-18,
+    "converged": true,
+    "nonexistent": false
+   }
+  },
+  "Mean-Prob": {
+   "eval": {
+    "cls6": 0.8177156173092631,
+    "cls5": 0.805023399181556,
+    "AO": 0.8811767079477995,
+    "per_ref": {
+     "artifact_organism": 0.8811767079477995,
+     "entity13": 0.7103333360612097,
+     "entity30": 0.7715242802775646,
+     "living17": 0.959699205598663,
+     "nonliving26": 0.8057232206939505,
+     "bird_subtree": 0.7778369532763918
+    },
+    "smp6": 0.7977332751545454,
+    "smp5": 0.7913084112193023,
+    "per_ref_smp": {
+     "artifact_organism": 0.8298575948307607,
+     "entity13": 0.6889796130641268,
+     "entity30": 0.7554236460377869,
+     "living17": 0.9608693039859216,
+     "nonliving26": 0.7772991568076169,
+     "bird_subtree": 0.7739703362010598
+    },
+    "dp6": 0.7984306398327593,
+    "dp5": 0.7666539745789136,
+    "per_ref_dp": {
+     "artifact_organism": 0.9573139661019878,
+     "entity13": 0.6959689863092431,
+     "entity30": 0.6655801239776612,
+     "living17": 0.9852941176470589,
+     "nonliving26": 0.5811712276604114,
+     "bird_subtree": 0.9052554173001938
+    },
+    "k2_max": 601,
+    "k2_sizes": [
+     601,
+     399
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "build_seconds": 0.25939226150512695,
+   "boot5": {
+    "diff": 0.012325036193277072,
+    "ci_bca": [
+     0.0031098949393273787,
+     0.019854115369303465
+    ],
+    "ci_pct": [
+     0.004104910828501548,
+     0.021338098284060997
+    ],
+    "p_raw": 0.003996003996003996,
+    "main": 0.817348435374833,
+    "base": 0.805023399181556,
+    "B": 1000,
+    "seed": 0
+   },
+   "boot6": {
+    "diff": 0.006074690413309769,
+    "ci_bca": [
+     -0.0036674694486122724,
+     0.014821385564622517
+    ],
+    "ci_pct": [
+     -0.0027943312738436584,
+     0.015563835404950703
+    ],
+    "p_raw": 0.16383616383616384,
+    "main": 0.8237903077225729,
+    "base": 0.8177156173092631,
+    "B": 1000,
+    "seed": 0
+   }
+  },
+  "Mean-Prob (row-l2, diagnostic)": {
+   "eval": {
+    "cls6": 0.7936660515476346,
+    "cls5": 0.7825090806805853,
+    "AO": 0.8494509058828807,
+    "per_ref": {
+     "artifact_organism": 0.8494509058828807,
+     "entity13": 0.6453174833025062,
+     "entity30": 0.7852069139884055,
+     "living17": 0.959699205598663,
+     "nonliving26": 0.802014064014626,
+     "bird_subtree": 0.7203077364987258
+    },
+    "smp6": 0.7751280183462245,
+    "smp5": 0.7693078458402811,
+    "per_ref_smp": {
+     "artifact_organism": 0.8042288808759408,
+     "entity13": 0.6252334609082824,
+     "entity30": 0.7694263507647037,
+     "living17": 0.9608693039859216,
+     "nonliving26": 0.7744280607090893,
+     "bird_subtree": 0.716582052833409
+    },
+    "dp6": 0.789712673612392,
+    "dp5": 0.7585994355659412,
+    "per_ref_dp": {
+     "artifact_organism": 0.9452788638446458,
+     "entity13": 0.6862174472156758,
+     "entity30": 0.6597321690262646,
+     "living17": 0.9852941176470589,
+     "nonliving26": 0.5690127592750744,
+     "bird_subtree": 0.8927406846656325
+    },
+    "k2_max": 602,
+    "k2_sizes": [
+     602,
+     398
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "build_seconds": 0.25818586349487305,
+   "boot5": {
+    "diff": 0.034839354694247704,
+    "ci_bca": [
+     0.024132985353507105,
+     0.0477825854864356
+    ],
+    "ci_pct": [
+     0.021460687159276765,
+     0.04612183526523193
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.817348435374833,
+    "base": 0.7825090806805853,
+    "B": 1000,
+    "seed": 0
+   },
+   "boot6": {
+    "diff": 0.030124256174938302,
+    "ci_bca": [
+     0.019203509340624057,
+     0.04403890460959593
+    ],
+    "ci_pct": [
+     0.016630120031407805,
+     0.04177442460650507
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.8237903077225729,
+    "base": 0.7936660515476346,
+    "B": 1000,
+    "seed": 0
+   }
+  },
+  "Confusion-Sim (LOO cache)": {
+   "eval": {
+    "cls6": 0.6381984937890426,
+    "cls5": 0.7434984158764086,
+    "AO": 0.11169888335221226,
+    "per_ref": {
+     "artifact_organism": 0.11169888335221226,
+     "entity13": 0.5669511634244057,
+     "entity30": 0.7641406475263715,
+     "living17": 0.9453289557885152,
+     "nonliving26": 0.8007278051856307,
+     "bird_subtree": 0.6403435074571198
+    },
+    "smp6": 0.6303162815625478,
+    "smp5": 0.7355399232882619,
+    "per_ref_smp": {
+     "artifact_organism": 0.1041980729339773,
+     "entity13": 0.5629083528680952,
+     "entity30": 0.7585821093766075,
+     "living17": 0.9473981539401435,
+     "nonliving26": 0.7730319985298086,
+     "bird_subtree": 0.6357790017266546
+    },
+    "dp6": 0.6966741498343653,
+    "dp5": 0.6833344166767337,
+    "per_ref_dp": {
+     "artifact_organism": 0.7633728156225233,
+     "entity13": 0.5542507258069249,
+     "entity30": 0.5950373226574407,
+     "living17": 0.957843137254902,
+     "nonliving26": 0.5791850790487033,
+     "bird_subtree": 0.730355818615697
+    },
+    "k2_max": 945,
+    "k2_sizes": [
+     945,
+     55
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "build_seconds": 0.2660820484161377,
+   "boot5": {
+    "diff": 0.0738500194984244,
+    "ci_bca": [
+     0.047005498506569716,
+     0.09834160638180277
+    ],
+    "ci_pct": [
+     0.048359045170992335,
+     0.09930927806145912
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.817348435374833,
+    "base": 0.7434984158764086,
+    "B": 1000,
+    "seed": 0
+   },
+   "boot6": {
+    "diff": 0.1855918139335303,
+    "ci_bca": [
+     0.1612199778293389,
+     0.20825204408263812
+    ],
+    "ci_pct": [
+     0.16190920930424416,
+     0.20921242092873873
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.8237903077225729,
+    "base": 0.6381984937890426,
+    "B": 1000,
+    "seed": 0
+   }
+  },
+  "Confusion-Cache (5-fold OOF cache)": {
+   "eval": {
+    "cls6": 0.6377762754900713,
+    "cls5": 0.7426387152509658,
+    "AO": 0.11346407668559833,
+    "per_ref": {
+     "artifact_organism": 0.11346407668559833,
+     "entity13": 0.5604325303907376,
+     "entity30": 0.763396180051935,
+     "living17": 0.9453289557885152,
+     "nonliving26": 0.8000178847834299,
+     "bird_subtree": 0.6440180252402116
+    },
+    "smp6": 0.6296199680258932,
+    "smp5": 0.7345027530607736,
+    "per_ref_smp": {
+     "artifact_organism": 0.10520604285149056,
+     "entity13": 0.5563648015933098,
+     "entity30": 0.7580722318886973,
+     "living17": 0.9473981539401435,
+     "nonliving26": 0.7713076493769576,
+     "bird_subtree": 0.6393709285047596
+    },
+    "dp6": 0.6983985691575415,
+    "dp5": 0.6857186021598692,
+    "per_ref_dp": {
+     "artifact_organism": 0.7617984041459028,
+     "entity13": 0.5480309578093502,
+     "entity30": 0.5990498261827242,
+     "living17": 0.957843137254902,
+     "nonliving26": 0.5792294039424714,
+     "bird_subtree": 0.7444396856098985
+    },
+    "k2_max": 944,
+    "k2_sizes": [
+     944,
+     56
+    ],
+    "dp_leaf_set": "all K leaves"
+   },
+   "build_seconds": 0.2674689292907715,
+   "boot5": {
+    "diff": 0.07470972012386723,
+    "ci_bca": [
+     0.04906548020298548,
+     0.099983625662814
+    ],
+    "ci_pct": [
+     0.04961937628554714,
+     0.10011030225773952
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.817348435374833,
+    "base": 0.7426387152509658,
+    "B": 1000,
+    "seed": 0
+   },
+   "boot6": {
+    "diff": 0.18601403223250157,
+    "ci_bca": [
+     0.16279339826581832,
+     0.21053426108375795
+    ],
+    "ci_pct": [
+     0.16271850148387926,
+     0.2104463493705351
+    ],
+    "p_raw": 0.001998001998001998,
+    "main": 0.8237903077225729,
+    "base": 0.6377762754900713,
+    "B": 1000,
+    "seed": 0
+   }
+  }
+ },
+ "table": {
+  "DCH": {
+   "cls6": 0.8237903077225729,
+   "cls5": 0.817348435374833,
+   "AO": 0.8559996694612719,
+   "per_ref": {
+    "artifact_organism": 0.8559996694612719,
+    "entity13": 0.7365241414352064,
+    "entity30": 0.8374286028281869,
+    "living17": 0.9385646803436966,
+    "nonliving26": 0.7963877989906837,
+    "bird_subtree": 0.7778369532763918
+   },
+   "smp5": 0.8063753569705809,
+   "dp6": 0.7815601756512733,
+   "k2_max": 594
+  },
+  "Mean-Prob": {
+   "cls6": 0.8177156173092631,
+   "cls5": 0.805023399181556,
+   "AO": 0.8811767079477995,
+   "per_ref": {
+    "artifact_organism": 0.8811767079477995,
+    "entity13": 0.7103333360612097,
+    "entity30": 0.7715242802775646,
+    "living17": 0.959699205598663,
+    "nonliving26": 0.8057232206939505,
+    "bird_subtree": 0.7778369532763918
+   },
+   "smp5": 0.7913084112193023,
+   "dp6": 0.7984306398327593,
+   "k2_max": 601,
+   "boot5": {
+    "diff": 0.012325036193277072,
+    "ci_bca": [
+     0.0031098949393273787,
+     0.019854115369303465
+    ],
+    "p_raw": 0.003996003996003996
+   },
+   "boot6": {
+    "diff": 0.006074690413309769,
+    "ci_bca": [
+     -0.0036674694486122724,
+     0.014821385564622517
+    ],
+    "p_raw": 0.16383616383616384
+   }
+  },
+  "Mean-Prob (row-l2, diagnostic)": {
+   "cls6": 0.7936660515476346,
+   "cls5": 0.7825090806805853,
+   "AO": 0.8494509058828807,
+   "per_ref": {
+    "artifact_organism": 0.8494509058828807,
+    "entity13": 0.6453174833025062,
+    "entity30": 0.7852069139884055,
+    "living17": 0.959699205598663,
+    "nonliving26": 0.802014064014626,
+    "bird_subtree": 0.7203077364987258
+   },
+   "smp5": 0.7693078458402811,
+   "dp6": 0.789712673612392,
+   "k2_max": 602,
+   "boot5": {
+    "diff": 0.034839354694247704,
+    "ci_bca": [
+     0.024132985353507105,
+     0.0477825854864356
+    ],
+    "p_raw": 0.001998001998001998
+   },
+   "boot6": {
+    "diff": 0.030124256174938302,
+    "ci_bca": [
+     0.019203509340624057,
+     0.04403890460959593
+    ],
+    "p_raw": 0.001998001998001998
+   }
+  },
+  "Confusion-Sim (LOO cache)": {
+   "cls6": 0.6381984937890426,
+   "cls5": 0.7434984158764086,
+   "AO": 0.11169888335221226,
+   "per_ref": {
+    "artifact_organism": 0.11169888335221226,
+    "entity13": 0.5669511634244057,
+    "entity30": 0.7641406475263715,
+    "living17": 0.9453289557885152,
+    "nonliving26": 0.8007278051856307,
+    "bird_subtree": 0.6403435074571198
+   },
+   "smp5": 0.7355399232882619,
+   "dp6": 0.6966741498343653,
+   "k2_max": 945,
+   "boot5": {
+    "diff": 0.0738500194984244,
+    "ci_bca": [
+     0.047005498506569716,
+     0.09834160638180277
+    ],
+    "p_raw": 0.001998001998001998
+   },
+   "boot6": {
+    "diff": 0.1855918139335303,
+    "ci_bca": [
+     0.1612199778293389,
+     0.20825204408263812
+    ],
+    "p_raw": 0.001998001998001998
+   }
+  },
+  "Confusion-Cache (5-fold OOF cache)": {
+   "cls6": 0.6377762754900713,
+   "cls5": 0.7426387152509658,
+   "AO": 0.11346407668559833,
+   "per_ref": {
+    "artifact_organism": 0.11346407668559833,
+    "entity13": 0.5604325303907376,
+    "entity30": 0.763396180051935,
+    "living17": 0.9453289557885152,
+    "nonliving26": 0.8000178847834299,
+    "bird_subtree": 0.6440180252402116
+   },
+   "smp5": 0.7345027530607736,
+   "dp6": 0.6983985691575415,
+   "k2_max": 944,
+   "boot5": {
+    "diff": 0.07470972012386723,
+    "ci_bca": [
+     0.04906548020298548,
+     0.099983625662814
+    ],
+    "p_raw": 0.001998001998001998
+   },
+   "boot6": {
+    "diff": 0.18601403223250157,
+    "ci_bca": [
+     0.16279339826581832,
+     0.21053426108375795
+    ],
+    "p_raw": 0.001998001998001998
+   }
+  }
+ },
+ "hardware": {
+  "hostname": "ADA5880b",
+  "cpu_model": "AMD EPYC 7313 16-Core Processor",
+  "cpu_logical_cores": 64,
+  "host_ram_gib": 503.7221565246582,
+  "gpu_count": 8,
+  "gpu_names": [
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation",
+   "NVIDIA RTX 5880 Ada Generation"
+  ],
+  "gpu_total_mem_gib": [
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375,
+   47.37396240234375
+  ],
+  "torch": "2.9.1+cu129",
+  "cuda": "12.9",
+  "numpy": "2.5.3",
+  "python": "3.12.2",
+  "note": "nvidia-smi unavailable on this host during the run (NVML driver/library version mismatch); devices queried through torch",
+  "precision": {
+   "gpu_stream_and_r3": "gpu_stream.py (gap calibration, ImageNet-1K and iNaturalist21 LOO streams, 5-fold OOF, 50k validation) and r3.py (R3a, R3b) call set_precision(): cuda.matmul.allow_tf32=False, cudnn.allow_tf32=False, allow_fp16_reduced_precision_reduction=False, allow_bf16_reduced_precision_reduction=False (work/r3a.json and work/r3b.json record False/False)",
+   "r5_trees14_build": "GPU cache probabilities through frozen dch_v3 (core.py sets allow_tf32=False); the fp16/bf16 reduced-precision-reduction flags stayed at the PyTorch default, which affects half-precision GEMMs only; every tensor in this job is float32",
+   "cpu_only": "r2_l2h.py, r_imnet.py, timing_cpu.py, r5_trees14.py metrics and assemble.py",
+   "accumulation": "cosine blocks in fp32, converted to float64 before the online max-shifted exp-sum; Q, n, pi accumulated in float64"
+  }
+ },
+ "frozen_check": {
+  "ok": true,
+  "report": "PREREGISTRATION.md: OK\nrun_confirmation.py: OK\ndch_v3/__init__.py: OK\ndch_v3/core.py: OK\ndch_v3/baselines.py: OK\ndch_v3/eval_stats.py: OK\ntests/test_frozen_v3.py: OK"
+ },
+ "bootstrap": "paired joint class-level bootstrap over all 1000 leaves, B=1000, seed 0, BCa interval; diff = DCH - baseline"
+}

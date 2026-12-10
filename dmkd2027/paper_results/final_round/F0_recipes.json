@@ -1,0 +1,80 @@
+{
+ "imagenet": {
+  "n": 32,
+  "stored_dtype_dinov2": "float32",
+  "stored_dtype_clip": "float16",
+  "stored_shape_dinov2": [
+   1281167,
+   1536
+  ],
+  "label_order_match": true,
+  "dinov2_518_cos_median": 0.9825930874400046,
+  "dinov2_518_cos_min": 0.9179753540709605,
+  "dinov2_256_224_cos_median": 1.0000000068758452,
+  "dinov2_256_224_cos_min": 0.9999999616186653,
+  "clip_cos_median": 0.9999976485654144,
+  "clip_cos_min": 0.9999611620478062,
+  "dinov2_recipe": "256_224"
+ },
+ "cifar100": {
+  "n": 32,
+  "stored_dtype_dinov2": "float32",
+  "stored_dtype_clip": "float16",
+  "stored_shape_dinov2": [
+   50000,
+   1536
+  ],
+  "label_order_match": true,
+  "dinov2_518_cos_median": 0.905393971251381,
+  "dinov2_518_cos_min": 0.6108767066826316,
+  "dinov2_256_224_cos_median": 0.9999999972965381,
+  "dinov2_256_224_cos_min": 0.9999999262306516,
+  "clip_cos_median": 0.9999957358978239,
+  "clip_cos_min": 0.9984021968511377,
+  "dinov2_recipe": "256_224"
+ },
+ "cub": {
+  "n": 32,
+  "stored_dtype_dinov2": "float32",
+  "stored_dtype_clip": "float32",
+  "stored_shape_dinov2": [
+   5994,
+   1536
+  ],
+  "label_order_match": true,
+  "dinov2_518_cos_median": 0.9836585080898536,
+  "dinov2_518_cos_min": 0.9502336507201674,
+  "dinov2_256_224_cos_median": 0.9999999770351073,
+  "dinov2_256_224_cos_min": 0.9999999035993525,
+  "clip_cos_median": 0.9999975145925268,
+  "clip_cos_min": 0.9999826727932286,
+  "dinov2_recipe": "256_224"
+ },
+ "inat21": {
+  "n": 10,
+  "stored_dtype_dinov2": "float32",
+  "stored_dtype_clip": "float32",
+  "stored_shape_dinov2": [
+   2686843,
+   1536
+  ],
+  "dinov2_518_cos_median": 0.9999999628365599,
+  "dinov2_518_cos_min": 0.9999999136365935,
+  "dinov2_256_224_cos_median": 0.9604163486144313,
+  "dinov2_256_224_cos_min": 0.8183763117227101,
+  "clip_cos_median": 0.9999981311960524,
+  "clip_cos_min": 0.9999968468249896,
+  "dinov2_recipe": "518"
+ },
+ "_meta": {
+  "torch": "2.9.1+cu129",
+  "tf32": false,
+  "script": "f0_recipes.py",
+  "provenance_no_gpu": {
+   "aircraft": "phaseD/feat_aircraft.py fp32 re-extraction, Resize 518 -> CenterCrop 518 (script)",
+   "places365": "probes_20261206 extract_dino_shard.py, Resize 518 -> CenterCrop 518 (script)",
+   "domainnet": "v3 extract_domainnet.py, Resize 256 -> CenterCrop 224 (script)",
+   "nabirds": "v3 extract_nabirds.py, Resize 256 -> CenterCrop 224 (script)"
+  }
+ }
+}

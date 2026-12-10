@@ -1,0 +1,810 @@
+{
+ "modelnet40": {
+  "K": 40,
+  "classes": [
+   {
+    "group": "conveyance.n.03",
+    "group_index": 1,
+    "index": 0,
+    "name": "airplane",
+    "synset": "airplane.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 1,
+    "name": "bathtub",
+    "synset": "bathtub.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 2,
+    "name": "bed",
+    "synset": "bed.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 3,
+    "name": "bench",
+    "synset": "bench.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 4,
+    "name": "bookshelf",
+    "synset": "bookshelf.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 5,
+    "name": "bottle",
+    "synset": "bottle.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 6,
+    "name": "bowl",
+    "synset": "bowl.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 1,
+    "index": 7,
+    "name": "car",
+    "synset": "car.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 8,
+    "name": "chair",
+    "synset": "chair.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 9,
+    "name": "cone",
+    "synset": "cone.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 10,
+    "name": "cup",
+    "synset": "cup.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 11,
+    "name": "curtain",
+    "synset": "curtain.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 12,
+    "name": "desk",
+    "synset": "desk.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 13,
+    "name": "door",
+    "synset": "door.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 14,
+    "name": "dresser",
+    "synset": "chest_of_drawers.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 15,
+    "name": "flower_pot",
+    "synset": "pot.n.04"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 16,
+    "name": "glass_box",
+    "synset": "box.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 17,
+    "name": "guitar",
+    "synset": "guitar.n.01"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 3,
+    "index": 18,
+    "name": "keyboard",
+    "synset": "computer_keyboard.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 19,
+    "name": "lamp",
+    "synset": "lamp.n.02"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 20,
+    "name": "laptop",
+    "synset": "laptop.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 21,
+    "name": "mantel",
+    "synset": "mantel.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 22,
+    "name": "monitor",
+    "synset": "monitor.n.04"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 23,
+    "name": "night_stand",
+    "synset": "table.n.02"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 24,
+    "name": "person",
+    "synset": "person.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 2,
+    "index": 25,
+    "name": "piano",
+    "synset": "piano.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 26,
+    "name": "plant",
+    "synset": "plant.n.02"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 3,
+    "index": 27,
+    "name": "radio",
+    "synset": "radio_receiver.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 28,
+    "name": "range_hood",
+    "synset": "hood.n.06"
+   },
+   {
+    "group": "plumbing_fixture.n.01",
+    "group_index": 5,
+    "index": 29,
+    "name": "sink",
+    "synset": "sink.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 30,
+    "name": "sofa",
+    "synset": "sofa.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 31,
+    "name": "stairs",
+    "synset": "stairway.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 32,
+    "name": "stool",
+    "synset": "stool.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 33,
+    "name": "table",
+    "synset": "table.n.02"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 34,
+    "name": "tent",
+    "synset": "tent.n.01"
+   },
+   {
+    "group": "plumbing_fixture.n.01",
+    "group_index": 5,
+    "index": 35,
+    "name": "toilet",
+    "synset": "toilet.n.02"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 36,
+    "name": "tv_stand",
+    "synset": "stand.n.04"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 0,
+    "index": 37,
+    "name": "vase",
+    "synset": "vase.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 4,
+    "index": 38,
+    "name": "wardrobe",
+    "synset": "wardrobe.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 39,
+    "name": "xbox",
+    "synset": null
+   }
+  ],
+  "groups": {
+   "container.n.01": [
+    "bathtub",
+    "bottle",
+    "bowl",
+    "flower_pot",
+    "glass_box",
+    "vase"
+   ],
+   "conveyance.n.03": [
+    "airplane",
+    "car"
+   ],
+   "device.n.01": [
+    "bookshelf",
+    "guitar",
+    "laptop",
+    "mantel",
+    "monitor",
+    "piano"
+   ],
+   "equipment.n.01": [
+    "keyboard",
+    "radio"
+   ],
+   "furnishing.n.02": [
+    "bed",
+    "bench",
+    "chair",
+    "desk",
+    "dresser",
+    "lamp",
+    "night_stand",
+    "sofa",
+    "stool",
+    "table",
+    "tv_stand",
+    "wardrobe"
+   ],
+   "plumbing_fixture.n.01": [
+    "sink",
+    "toilet"
+   ]
+  },
+  "num_groups": 6,
+  "orphans": [
+   "cone",
+   "cup",
+   "curtain",
+   "door",
+   "person",
+   "plant",
+   "range_hood",
+   "stairs",
+   "tent",
+   "xbox"
+  ],
+  "rule": "longest path, depth 6, size>=2",
+  "scored": 30
+ },
+ "shapenet55": {
+  "K": 55,
+  "classes": [
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 0,
+    "name": "airplane",
+    "synset": "airplane.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 1,
+    "name": "ashcan",
+    "synset": "ashcan.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 2,
+    "name": "bag",
+    "synset": "bag.n.06"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 3,
+    "name": "basket",
+    "synset": "basket.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 4,
+    "name": "bathtub",
+    "synset": "bathtub.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 5,
+    "name": "bed",
+    "synset": "bed.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 6,
+    "name": "bench",
+    "synset": "bench.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 7,
+    "name": "birdhouse",
+    "synset": "birdhouse.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 8,
+    "name": "bookshelf",
+    "synset": "bookshelf.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 9,
+    "name": "bottle",
+    "synset": "bottle.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 10,
+    "name": "bowl",
+    "synset": "bowl.n.03"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 11,
+    "name": "bus",
+    "synset": "bus.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 12,
+    "name": "cabinet",
+    "synset": "cabinet.n.01"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 4,
+    "index": 13,
+    "name": "camera",
+    "synset": "camera.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 14,
+    "name": "can",
+    "synset": "can.n.01"
+   },
+   {
+    "group": "consumer_goods.n.01",
+    "group_index": 0,
+    "index": 15,
+    "name": "cap",
+    "synset": "cap.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 16,
+    "name": "car",
+    "synset": "car.n.01"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 4,
+    "index": 17,
+    "name": "cellular_telephone",
+    "synset": "cellular_telephone.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 18,
+    "name": "chair",
+    "synset": "chair.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 19,
+    "name": "clock",
+    "synset": "clock.n.01"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 4,
+    "index": 20,
+    "name": "computer_keyboard",
+    "synset": "computer_keyboard.n.01"
+   },
+   {
+    "group": "consumer_goods.n.01",
+    "group_index": 0,
+    "index": 21,
+    "name": "dishwasher",
+    "synset": "dishwasher.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 22,
+    "name": "display",
+    "synset": "display.n.06"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 23,
+    "name": "earphone",
+    "synset": "earphone.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 24,
+    "name": "faucet",
+    "synset": "faucet.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 25,
+    "name": "file",
+    "synset": "file.n.03"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 26,
+    "name": "guitar",
+    "synset": "guitar.n.01"
+   },
+   {
+    "group": "consumer_goods.n.01",
+    "group_index": 0,
+    "index": 27,
+    "name": "helmet",
+    "synset": "helmet.n.02"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 28,
+    "name": "jar",
+    "synset": "jar.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 29,
+    "name": "knife",
+    "synset": "knife.n.02"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 30,
+    "name": "lamp",
+    "synset": "lamp.n.02"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 31,
+    "name": "laptop",
+    "synset": "laptop.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 32,
+    "name": "loudspeaker",
+    "synset": "loudspeaker.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 33,
+    "name": "mailbox",
+    "synset": "mailbox.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 34,
+    "name": "microphone",
+    "synset": "microphone.n.01"
+   },
+   {
+    "group": "consumer_goods.n.01",
+    "group_index": 0,
+    "index": 35,
+    "name": "microwave",
+    "synset": "microwave.n.02"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 36,
+    "name": "motorcycle",
+    "synset": "motorcycle.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 37,
+    "name": "mug",
+    "synset": "mug.n.04"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 38,
+    "name": "piano",
+    "synset": "piano.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 39,
+    "name": "pillow",
+    "synset": "pillow.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 40,
+    "name": "pistol",
+    "synset": "pistol.n.01"
+   },
+   {
+    "group": "container.n.01",
+    "group_index": 1,
+    "index": 41,
+    "name": "pot",
+    "synset": "pot.n.04"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 42,
+    "name": "printer",
+    "synset": "printer.n.03"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 43,
+    "name": "remote_control",
+    "synset": "remote_control.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 44,
+    "name": "rifle",
+    "synset": "rifle.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 45,
+    "name": "rocket",
+    "synset": "rocket.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 46,
+    "name": "skateboard",
+    "synset": "skateboard.n.01"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 47,
+    "name": "sofa",
+    "synset": "sofa.n.01"
+   },
+   {
+    "group": "device.n.01",
+    "group_index": 3,
+    "index": 48,
+    "name": "stove",
+    "synset": "stove.n.02"
+   },
+   {
+    "group": "furnishing.n.02",
+    "group_index": 5,
+    "index": 49,
+    "name": "table",
+    "synset": "table.n.02"
+   },
+   {
+    "group": "equipment.n.01",
+    "group_index": 4,
+    "index": 50,
+    "name": "telephone",
+    "synset": "telephone.n.01"
+   },
+   {
+    "group": null,
+    "group_index": -1,
+    "index": 51,
+    "name": "tower",
+    "synset": "tower.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 52,
+    "name": "train",
+    "synset": "train.n.01"
+   },
+   {
+    "group": "conveyance.n.03",
+    "group_index": 2,
+    "index": 53,
+    "name": "vessel",
+    "synset": "vessel.n.02"
+   },
+   {
+    "group": "consumer_goods.n.01",
+    "group_index": 0,
+    "index": 54,
+    "name": "washer",
+    "synset": "washer.n.03"
+   }
+  ],
+  "groups": {
+   "consumer_goods.n.01": [
+    "cap",
+    "dishwasher",
+    "helmet",
+    "microwave",
+    "washer"
+   ],
+   "container.n.01": [
+    "ashcan",
+    "bag",
+    "basket",
+    "bathtub",
+    "bottle",
+    "can",
+    "jar",
+    "mailbox",
+    "mug",
+    "pot"
+   ],
+   "conveyance.n.03": [
+    "airplane",
+    "bus",
+    "car",
+    "motorcycle",
+    "rocket",
+    "skateboard",
+    "train",
+    "vessel"
+   ],
+   "device.n.01": [
+    "bookshelf",
+    "clock",
+    "display",
+    "earphone",
+    "faucet",
+    "guitar",
+    "knife",
+    "laptop",
+    "loudspeaker",
+    "microphone",
+    "piano",
+    "pistol",
+    "printer",
+    "remote_control",
+    "rifle",
+    "stove"
+   ],
+   "equipment.n.01": [
+    "camera",
+    "cellular_telephone",
+    "computer_keyboard",
+    "telephone"
+   ],
+   "furnishing.n.02": [
+    "bed",
+    "bench",
+    "cabinet",
+    "chair",
+    "file",
+    "lamp",
+    "sofa",
+    "table"
+   ]
+  },
+  "num_groups": 6,
+  "orphans": [
+   "birdhouse",
+   "bowl",
+   "pillow",
+   "tower"
+  ],
+  "rule": "longest path, depth 6, size>=2",
+  "scored": 51
+ }
+}

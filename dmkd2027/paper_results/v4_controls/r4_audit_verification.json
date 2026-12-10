@@ -1,0 +1,1683 @@
+{
+ "spec": "R4: verification of the Table 4 census against centroid trees and cache competition evidence",
+ "dch_Z_equals_saved_audit_tree": false,
+ "dch_Z_max_abs_diff": 4.440892098500626e-16,
+ "census": {
+  "bb_mc": {
+   "active_classes": 1000,
+   "total_merges": 999,
+   "mapped_classes": 932,
+   "k2_artifact_organism_nmi": 0.8730549482928038,
+   "k2_sizes": [
+    600,
+    400
+   ],
+   "k2_artifact_branch": {
+    "total": 600,
+    "artifact": 519,
+    "organism": 14,
+    "other": 67
+   },
+   "k2_organism_branch": {
+    "total": 400,
+    "organism": 396,
+    "artifact": 3,
+    "other": 1
+   },
+   "k2_agreement_count": 915,
+   "k2_agreement_frac": 0.9817596566523605,
+   "pure_art_org_merge_count": 7,
+   "pure_art_org_merges": [
+    {
+     "rank": 133,
+     "of": 999,
+     "height": 0.2088093681698392,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "snorkel"
+     ],
+     "org_mapped": [
+      "scuba_diver"
+     ]
+    },
+    {
+     "rank": 158,
+     "of": 999,
+     "height": 0.25190004709659797,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "oxcart"
+     ],
+     "org_mapped": [
+      "ox"
+     ]
+    },
+    {
+     "rank": 250,
+     "of": 999,
+     "height": 0.3886048321012605,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "baseball"
+     ],
+     "org_mapped": [
+      "ballplayer"
+     ]
+    },
+    {
+     "rank": 267,
+     "of": 999,
+     "height": 0.4026545367574137,
+     "art_cluster_size": 1,
+     "org_cluster_size": 3,
+     "art_mapped": [
+      "spider_web"
+     ],
+     "org_mapped": [
+      "black_and_gold_garden_spider",
+      "barn_spider",
+      "garden_spider"
+     ]
+    },
+    {
+     "rank": 730,
+     "of": 999,
+     "height": 0.6860294440154832,
+     "art_cluster_size": 3,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "windsor_tie",
+      "bow_tie",
+      "suit"
+     ],
+     "org_mapped": [
+      "groom"
+     ]
+    },
+    {
+     "rank": 804,
+     "of": 999,
+     "height": 0.7246710200201884,
+     "art_cluster_size": 1,
+     "org_cluster_size": 5,
+     "art_mapped": [
+      "reel"
+     ],
+     "org_mapped": [
+      "tench",
+      "coho",
+      "sturgeon",
+      "barracouta",
+      "gar"
+     ]
+    },
+    {
+     "rank": 981,
+     "of": 999,
+     "height": 0.9053432974704455,
+     "art_cluster_size": 1,
+     "org_cluster_size": 36,
+     "art_mapped": [
+      "jack-o'-lantern"
+     ],
+     "org_mapped": [
+      "yellow_lady's_slipper",
+      "bolete",
+      "agaric",
+      "gyromitra",
+      "coral_fungus",
+      "hen-of-the-woods",
+      "stinkhorn",
+      "earthstar",
+      "daisy"
+     ]
+    }
+   ]
+  },
+  "bb_mc_ward": {
+   "active_classes": 1000,
+   "total_merges": 999,
+   "mapped_classes": 932,
+   "k2_artifact_organism_nmi": 0.8842779812415695,
+   "k2_sizes": [
+    598,
+    402
+   ],
+   "k2_artifact_branch": {
+    "total": 598,
+    "artifact": 519,
+    "organism": 12,
+    "other": 67
+   },
+   "k2_organism_branch": {
+    "total": 402,
+    "organism": 398,
+    "artifact": 3,
+    "other": 1
+   },
+   "k2_agreement_count": 917,
+   "k2_agreement_frac": 0.9839055793991416,
+   "pure_art_org_merge_count": 7,
+   "pure_art_org_merges": [
+    {
+     "rank": 127,
+     "of": 999,
+     "height": 0.6561034689534406,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "snorkel"
+     ],
+     "org_mapped": [
+      "scuba_diver"
+     ]
+    },
+    {
+     "rank": 149,
+     "of": 999,
+     "height": 0.7182987571052157,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "oxcart"
+     ],
+     "org_mapped": [
+      "ox"
+     ]
+    },
+    {
+     "rank": 235,
+     "of": 999,
+     "height": 0.8872101679501272,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "baseball"
+     ],
+     "org_mapped": [
+      "ballplayer"
+     ]
+    },
+    {
+     "rank": 324,
+     "of": 999,
+     "height": 0.9910658300635856,
+     "art_cluster_size": 1,
+     "org_cluster_size": 3,
+     "art_mapped": [
+      "spider_web"
+     ],
+     "org_mapped": [
+      "black_and_gold_garden_spider",
+      "barn_spider",
+      "garden_spider"
+     ]
+    },
+    {
+     "rank": 556,
+     "of": 999,
+     "height": 1.1822027276833373,
+     "art_cluster_size": 1,
+     "org_cluster_size": 2,
+     "art_mapped": [
+      "reel"
+     ],
+     "org_mapped": [
+      "tench",
+      "coho"
+     ]
+    },
+    {
+     "rank": 585,
+     "of": 999,
+     "height": 1.2023529043004477,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "kimono"
+     ],
+     "org_mapped": [
+      "groom"
+     ]
+    },
+    {
+     "rank": 903,
+     "of": 999,
+     "height": 1.8125881316247794,
+     "art_cluster_size": 2,
+     "org_cluster_size": 17,
+     "art_mapped": [
+      "apiary",
+      "honeycomb"
+     ],
+     "org_mapped": [
+      "daisy",
+      "yellow_lady's_slipper"
+     ]
+    }
+   ]
+  },
+  "DCH": {
+   "active_classes": 998,
+   "total_merges": 997,
+   "mapped_classes": 932,
+   "k2_artifact_organism_nmi": 0.8559996694612719,
+   "k2_sizes": [
+    594,
+    406
+   ],
+   "k2_artifact_branch": {
+    "total": 594,
+    "artifact": 515,
+    "organism": 12,
+    "other": 67
+   },
+   "k2_organism_branch": {
+    "total": 406,
+    "organism": 398,
+    "artifact": 7,
+    "other": 1
+   },
+   "k2_agreement_count": 913,
+   "k2_agreement_frac": 0.9796137339055794,
+   "pure_art_org_merge_count": 8,
+   "pure_art_org_merges": [
+    {
+     "rank": 35,
+     "of": 997,
+     "height": 0.27550928201965874,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "snorkel"
+     ],
+     "org_mapped": [
+      "scuba_diver"
+     ]
+    },
+    {
+     "rank": 72,
+     "of": 997,
+     "height": 0.4091846368919385,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "baseball"
+     ],
+     "org_mapped": [
+      "ballplayer"
+     ]
+    },
+    {
+     "rank": 93,
+     "of": 997,
+     "height": 0.45772825383022386,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "oxcart"
+     ],
+     "org_mapped": [
+      "ox"
+     ]
+    },
+    {
+     "rank": 156,
+     "of": 997,
+     "height": 0.535242269200346,
+     "art_cluster_size": 1,
+     "org_cluster_size": 2,
+     "art_mapped": [
+      "spider_web"
+     ],
+     "org_mapped": [
+      "barn_spider",
+      "garden_spider"
+     ]
+    },
+    {
+     "rank": 445,
+     "of": 997,
+     "height": 0.7394813083367918,
+     "art_cluster_size": 2,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "apiary",
+      "honeycomb"
+     ],
+     "org_mapped": [
+      "bee"
+     ]
+    },
+    {
+     "rank": 544,
+     "of": 997,
+     "height": 0.783420117469875,
+     "art_cluster_size": 1,
+     "org_cluster_size": 1,
+     "art_mapped": [
+      "kimono"
+     ],
+     "org_mapped": [
+      "groom"
+     ]
+    },
+    {
+     "rank": 655,
+     "of": 997,
+     "height": 0.8252720416896817,
+     "art_cluster_size": 1,
+     "org_cluster_size": 5,
+     "art_mapped": [
+      "reel"
+     ],
+     "org_mapped": [
+      "tench",
+      "coho",
+      "sturgeon",
+      "barracouta",
+      "gar"
+     ]
+    },
+    {
+     "rank": 976,
+     "of": 997,
+     "height": 0.9638008787243222,
+     "art_cluster_size": 27,
+     "org_cluster_size": 36,
+     "art_mapped": [
+      "caldron",
+      "dutch_oven",
+      "frying_pan",
+      "wok",
+      "crock_pot",
+      "rotisserie",
+      "soup_bowl"
+     ],
+     "org_mapped": [
+      "gyromitra",
+      "coral_fungus",
+      "hen-of-the-woods",
+      "bolete",
+      "agaric",
+      "stinkhorn",
+      "earthstar",
+      "daisy",
+      "yellow_lady's_slipper"
+     ]
+    }
+   ]
+  }
+ },
+ "background_all_mapped_artifact_x_organism_pairs": {
+  "n_pairs": 214020,
+  "Q": {
+   "mean_a_to_b": 0.0009156295221411349,
+   "mean_b_to_a": 0.0007600908339719866,
+   "frac_nonzero_a_to_b": 0.9980842911877394,
+   "frac_nonzero_b_to_a": 0.9975609756097561,
+   "q99_either": 0.0012370409951888422
+  },
+  "Rhat": {
+   "mean_a_to_b": 0.0007553472978516383,
+   "mean_b_to_a": 0.00040734206353688733,
+   "frac_nonzero_a_to_b": 0.04638818801981123,
+   "frac_nonzero_b_to_a": 0.031763386599383235,
+   "q99_either": 0.0179039089852632
+  },
+  "C_loo": {
+   "mean_a_to_b": 0.047229230912998785,
+   "mean_b_to_a": 0.007560041117652556,
+   "frac_nonzero_a_to_b": 0.02012895991028876,
+   "frac_nonzero_b_to_a": 0.0035510699934585555,
+   "q99_either": 1.0
+  },
+  "C_val": {
+   "mean_a_to_b": 0.0021493318381459675,
+   "mean_b_to_a": 0.0002943650126156434,
+   "frac_nonzero_a_to_b": 0.001644706102233436,
+   "frac_nonzero_b_to_a": 0.00016353611811980188,
+   "q99_either": 0.0
+  }
+ },
+ "pairs": [
+  {
+   "dch_rank": 35,
+   "dch_height": 0.27550928201965874,
+   "art_side_size": 1,
+   "org_side_size": 1,
+   "art_mapped": [
+    "snorkel"
+   ],
+   "org_mapped": [
+    "scuba_diver"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 133,
+     "of": 999,
+     "lca_height": 0.2088093681698392,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 133,
+     "of": 999,
+     "lca_height": 0.2088093681698392,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "snorkel",
+     "scuba_diver"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 133,
+     "of": 999,
+     "lca_height": 0.2088093681698392,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 127,
+     "of": 999,
+     "lca_height": 0.6561034689534406,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 127,
+     "of": 999,
+     "lca_height": 0.6561034689534406,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "snorkel",
+     "scuba_diver"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 127,
+     "of": 999,
+     "lca_height": 0.6561034689534406,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.00684997507731827,
+     "b_to_a_sum": 0.007208587404670397,
+     "a_to_b_mean": 0.00684997507731827,
+     "b_to_a_mean": 0.007208587404670397,
+     "a_to_b_max": 0.00684997507731827,
+     "b_to_a_max": 0.007208587404670397
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.7496716058768231,
+     "b_to_a_sum": 0.65352632196884,
+     "a_to_b_mean": 0.7496716058768231,
+     "b_to_a_mean": 0.65352632196884,
+     "a_to_b_max": 0.7496716058768231,
+     "b_to_a_max": 0.65352632196884
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 78.0,
+     "b_to_a_sum": 29.0,
+     "a_to_b_mean": 78.0,
+     "b_to_a_mean": 29.0,
+     "a_to_b_max": 78.0,
+     "b_to_a_max": 29.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 4.0,
+     "b_to_a_sum": 1.0,
+     "a_to_b_mean": 4.0,
+     "b_to_a_mean": 1.0,
+     "a_to_b_max": 4.0,
+     "b_to_a_max": 1.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 1300
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 50
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "snorkel",
+     "b": "scuba_diver",
+     "Q_ab": 0.00684997507731827,
+     "Q_ba": 0.007208587404670397,
+     "Rhat_ab": 0.7496716058768231,
+     "Rhat_ba": 0.65352632196884,
+     "C_loo_ab": 78,
+     "C_loo_ba": 29,
+     "C_val_ab": 4,
+     "C_val_ba": 1
+    }
+   ]
+  },
+  {
+   "dch_rank": 72,
+   "dch_height": 0.4091846368919385,
+   "art_side_size": 1,
+   "org_side_size": 1,
+   "art_mapped": [
+    "baseball"
+   ],
+   "org_mapped": [
+    "ballplayer"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 250,
+     "of": 999,
+     "lca_height": 0.3886048321012605,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 250,
+     "of": 999,
+     "lca_height": 0.3886048321012605,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "baseball",
+     "ballplayer"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 250,
+     "of": 999,
+     "lca_height": 0.3886048321012605,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 235,
+     "of": 999,
+     "lca_height": 0.8872101679501272,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 235,
+     "of": 999,
+     "lca_height": 0.8872101679501272,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "baseball",
+     "ballplayer"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 235,
+     "of": 999,
+     "lca_height": 0.8872101679501272,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.0026444479910468477,
+     "b_to_a_sum": 0.00580453276999113,
+     "a_to_b_mean": 0.0026444479910468477,
+     "b_to_a_mean": 0.00580453276999113,
+     "a_to_b_max": 0.0026444479910468477,
+     "b_to_a_max": 0.00580453276999113
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.3900261552686021,
+     "b_to_a_sum": 0.7542685508992002,
+     "a_to_b_mean": 0.3900261552686021,
+     "b_to_a_mean": 0.7542685508992002,
+     "a_to_b_max": 0.3900261552686021,
+     "b_to_a_max": 0.7542685508992002
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 287.0,
+     "b_to_a_sum": 36.0,
+     "a_to_b_mean": 287.0,
+     "b_to_a_mean": 36.0,
+     "a_to_b_max": 287.0,
+     "b_to_a_max": 36.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 15.0,
+     "b_to_a_sum": 1.0,
+     "a_to_b_mean": 15.0,
+     "b_to_a_mean": 1.0,
+     "a_to_b_max": 15.0,
+     "b_to_a_max": 1.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 1300
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 50
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "baseball",
+     "b": "ballplayer",
+     "Q_ab": 0.0026444479910468477,
+     "Q_ba": 0.00580453276999113,
+     "Rhat_ab": 0.3900261552686021,
+     "Rhat_ba": 0.7542685508992002,
+     "C_loo_ab": 287,
+     "C_loo_ba": 36,
+     "C_val_ab": 15,
+     "C_val_ba": 1
+    }
+   ]
+  },
+  {
+   "dch_rank": 93,
+   "dch_height": 0.45772825383022386,
+   "art_side_size": 1,
+   "org_side_size": 1,
+   "art_mapped": [
+    "oxcart"
+   ],
+   "org_mapped": [
+    "ox"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 158,
+     "of": 999,
+     "lca_height": 0.25190004709659797,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 158,
+     "of": 999,
+     "lca_height": 0.25190004709659797,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "oxcart",
+     "ox"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 158,
+     "of": 999,
+     "lca_height": 0.25190004709659797,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 149,
+     "of": 999,
+     "lca_height": 0.7182987571052157,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 149,
+     "of": 999,
+     "lca_height": 0.7182987571052157,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "oxcart",
+     "ox"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 149,
+     "of": 999,
+     "lca_height": 0.7182987571052157,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.0067852834298801614,
+     "b_to_a_sum": 0.0028010614697626616,
+     "a_to_b_mean": 0.0067852834298801614,
+     "b_to_a_mean": 0.0028010614697626616,
+     "a_to_b_max": 0.0067852834298801614,
+     "b_to_a_max": 0.0028010614697626616
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.713727462184883,
+     "b_to_a_sum": 0.3365476782280633,
+     "a_to_b_mean": 0.713727462184883,
+     "b_to_a_mean": 0.3365476782280633,
+     "a_to_b_max": 0.713727462184883,
+     "b_to_a_max": 0.3365476782280633
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 37.0,
+     "b_to_a_sum": 394.0,
+     "a_to_b_mean": 37.0,
+     "b_to_a_mean": 394.0,
+     "a_to_b_max": 37.0,
+     "b_to_a_max": 394.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 3.0,
+     "b_to_a_sum": 20.0,
+     "a_to_b_mean": 3.0,
+     "b_to_a_mean": 20.0,
+     "a_to_b_max": 3.0,
+     "b_to_a_max": 20.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 1300
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 50
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "oxcart",
+     "b": "ox",
+     "Q_ab": 0.0067852834298801614,
+     "Q_ba": 0.0028010614697626616,
+     "Rhat_ab": 0.713727462184883,
+     "Rhat_ba": 0.3365476782280633,
+     "C_loo_ab": 37,
+     "C_loo_ba": 394,
+     "C_val_ab": 3,
+     "C_val_ba": 20
+    }
+   ]
+  },
+  {
+   "dch_rank": 156,
+   "dch_height": 0.535242269200346,
+   "art_side_size": 1,
+   "org_side_size": 2,
+   "art_mapped": [
+    "spider_web"
+   ],
+   "org_mapped": [
+    "barn_spider",
+    "garden_spider"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 267,
+     "of": 999,
+     "lca_height": 0.4026545367574137,
+     "lca_cluster_size": 4
+    },
+    "lca_mapped_members": {
+     "lca_rank": 267,
+     "of": 999,
+     "lca_height": 0.4026545367574137,
+     "lca_cluster_size": 4
+    },
+    "first_pair": [
+     "spider_web",
+     "barn_spider"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 267,
+     "of": 999,
+     "lca_height": 0.4026545367574137,
+     "lca_cluster_size": 4
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 324,
+     "of": 999,
+     "lca_height": 0.9910658300635856,
+     "lca_cluster_size": 4
+    },
+    "lca_mapped_members": {
+     "lca_rank": 324,
+     "of": 999,
+     "lca_height": 0.9910658300635856,
+     "lca_cluster_size": 4
+    },
+    "first_pair": [
+     "spider_web",
+     "barn_spider"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 324,
+     "of": 999,
+     "lca_height": 0.9910658300635856,
+     "lca_cluster_size": 4
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.010801215905807762,
+     "b_to_a_sum": 0.02069053578218235,
+     "a_to_b_mean": 0.005400607952903881,
+     "b_to_a_mean": 0.010345267891091175,
+     "a_to_b_max": 0.00591186876030168,
+     "b_to_a_max": 0.012432125394161313
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 1.0218793698687876,
+     "b_to_a_sum": 0.7784116997706236,
+     "a_to_b_mean": 0.5109396849343938,
+     "b_to_a_mean": 0.3892058498853118,
+     "a_to_b_max": 0.5658451460650551,
+     "b_to_a_max": 0.45491832328174053
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 201.0,
+     "b_to_a_sum": 26.0,
+     "a_to_b_mean": 100.5,
+     "b_to_a_mean": 13.0,
+     "a_to_b_max": 201.0,
+     "b_to_a_max": 19.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 11.0,
+     "b_to_a_sum": 1.0,
+     "a_to_b_mean": 5.5,
+     "b_to_a_mean": 0.5,
+     "a_to_b_max": 11.0,
+     "b_to_a_max": 1.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 2600
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 100
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "spider_web",
+     "b": "barn_spider",
+     "Q_ab": 0.0048893471455060825,
+     "Q_ba": 0.008258410388021038,
+     "Rhat_ab": 0.45603422380373254,
+     "Rhat_ba": 0.32349337648888304,
+     "C_loo_ab": 0,
+     "C_loo_ba": 19,
+     "C_val_ab": 0,
+     "C_val_ba": 1
+    },
+    {
+     "a": "spider_web",
+     "b": "garden_spider",
+     "Q_ab": 0.00591186876030168,
+     "Q_ba": 0.012432125394161313,
+     "Rhat_ab": 0.5658451460650551,
+     "Rhat_ba": 0.45491832328174053,
+     "C_loo_ab": 201,
+     "C_loo_ba": 7,
+     "C_val_ab": 11,
+     "C_val_ba": 0
+    }
+   ]
+  },
+  {
+   "dch_rank": 445,
+   "dch_height": 0.7394813083367918,
+   "art_side_size": 2,
+   "org_side_size": 1,
+   "art_mapped": [
+    "apiary",
+    "honeycomb"
+   ],
+   "org_mapped": [
+    "bee"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 1.0662214154587206,
+     "lca_cluster_size": 1000
+    },
+    "lca_mapped_members": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 1.0662214154587206,
+     "lca_cluster_size": 1000
+    },
+    "first_pair": [
+     "apiary",
+     "bee"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 1.0662214154587206,
+     "lca_cluster_size": 1000
+    },
+    "shared_cluster_first_pair": {
+     "2": false,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": false,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 11.417218860262498,
+     "lca_cluster_size": 1000
+    },
+    "lca_mapped_members": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 11.417218860262498,
+     "lca_cluster_size": 1000
+    },
+    "first_pair": [
+     "apiary",
+     "bee"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 999,
+     "of": 999,
+     "lca_height": 11.417218860262498,
+     "lca_cluster_size": 1000
+    },
+    "shared_cluster_first_pair": {
+     "2": false,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": false,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.0073497355288733145,
+     "b_to_a_sum": 0.005417749435371164,
+     "a_to_b_mean": 0.0036748677644366573,
+     "b_to_a_mean": 0.002708874717685582,
+     "a_to_b_max": 0.003866362471423955,
+     "b_to_a_max": 0.002756137693726092
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.619250354478651,
+     "b_to_a_sum": 0.3898979457948003,
+     "a_to_b_mean": 0.3096251772393255,
+     "b_to_a_mean": 0.19494897289740015,
+     "a_to_b_max": 0.3322224613432913,
+     "b_to_a_max": 0.19874822780796325
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 5.0,
+     "b_to_a_sum": 35.0,
+     "a_to_b_mean": 2.5,
+     "b_to_a_mean": 17.5,
+     "a_to_b_max": 4.0,
+     "b_to_a_max": 29.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 1.0,
+     "b_to_a_sum": 4.0,
+     "a_to_b_mean": 0.5,
+     "b_to_a_mean": 2.0,
+     "a_to_b_max": 1.0,
+     "b_to_a_max": 3.0
+    },
+    "n_loo_images": {
+     "art": 2600,
+     "org": 1300
+    },
+    "n_val_images": {
+     "art": 100,
+     "org": 50
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "apiary",
+     "b": "bee",
+     "Q_ab": 0.0034833730574493596,
+     "Q_ba": 0.0026616117416450717,
+     "Rhat_ab": 0.3322224613432913,
+     "Rhat_ba": 0.19114971798683705,
+     "C_loo_ab": 1,
+     "C_loo_ba": 6,
+     "C_val_ab": 0,
+     "C_val_ba": 1
+    },
+    {
+     "a": "honeycomb",
+     "b": "bee",
+     "Q_ab": 0.003866362471423955,
+     "Q_ba": 0.002756137693726092,
+     "Rhat_ab": 0.2870278931353596,
+     "Rhat_ba": 0.19874822780796325,
+     "C_loo_ab": 4,
+     "C_loo_ba": 29,
+     "C_val_ab": 1,
+     "C_val_ba": 3
+    }
+   ]
+  },
+  {
+   "dch_rank": 544,
+   "dch_height": 0.783420117469875,
+   "art_side_size": 1,
+   "org_side_size": 1,
+   "art_mapped": [
+    "kimono"
+   ],
+   "org_mapped": [
+    "groom"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 844,
+     "of": 999,
+     "lca_height": 0.7509870492351988,
+     "lca_cluster_size": 13
+    },
+    "lca_mapped_members": {
+     "lca_rank": 844,
+     "of": 999,
+     "lca_height": 0.7509870492351988,
+     "lca_cluster_size": 13
+    },
+    "first_pair": [
+     "kimono",
+     "groom"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 844,
+     "of": 999,
+     "lca_height": 0.7509870492351988,
+     "lca_cluster_size": 13
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": false
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 585,
+     "of": 999,
+     "lca_height": 1.2023529043004477,
+     "lca_cluster_size": 2
+    },
+    "lca_mapped_members": {
+     "lca_rank": 585,
+     "of": 999,
+     "lca_height": 1.2023529043004477,
+     "lca_cluster_size": 2
+    },
+    "first_pair": [
+     "kimono",
+     "groom"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 585,
+     "of": 999,
+     "lca_height": 1.2023529043004477,
+     "lca_cluster_size": 2
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.0018019737570572853,
+     "b_to_a_sum": 0.002026160571061127,
+     "a_to_b_mean": 0.0018019737570572853,
+     "b_to_a_mean": 0.002026160571061127,
+     "a_to_b_max": 0.0018019737570572853,
+     "b_to_a_max": 0.002026160571061127
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.19931843234761423,
+     "b_to_a_sum": 0.2201547711552839,
+     "a_to_b_mean": 0.19931843234761423,
+     "b_to_a_mean": 0.2201547711552839,
+     "a_to_b_max": 0.19931843234761423,
+     "b_to_a_max": 0.2201547711552839
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 0.0,
+     "b_to_a_sum": 4.0,
+     "a_to_b_mean": 0.0,
+     "b_to_a_mean": 4.0,
+     "a_to_b_max": 0.0,
+     "b_to_a_max": 4.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 0.0,
+     "b_to_a_sum": 0.0,
+     "a_to_b_mean": 0.0,
+     "b_to_a_mean": 0.0,
+     "a_to_b_max": 0.0,
+     "b_to_a_max": 0.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 1300
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 50
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "kimono",
+     "b": "groom",
+     "Q_ab": 0.0018019737570572853,
+     "Q_ba": 0.002026160571061127,
+     "Rhat_ab": 0.19931843234761423,
+     "Rhat_ba": 0.2201547711552839,
+     "C_loo_ab": 0,
+     "C_loo_ba": 4,
+     "C_val_ab": 0,
+     "C_val_ba": 0
+    }
+   ]
+  },
+  {
+   "dch_rank": 655,
+   "dch_height": 0.8252720416896817,
+   "art_side_size": 1,
+   "org_side_size": 5,
+   "art_mapped": [
+    "reel"
+   ],
+   "org_mapped": [
+    "tench",
+    "coho",
+    "sturgeon",
+    "barracouta",
+    "gar"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 804,
+     "of": 999,
+     "lca_height": 0.7246710200201884,
+     "lca_cluster_size": 6
+    },
+    "lca_mapped_members": {
+     "lca_rank": 804,
+     "of": 999,
+     "lca_height": 0.7246710200201884,
+     "lca_cluster_size": 6
+    },
+    "first_pair": [
+     "reel",
+     "tench"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 804,
+     "of": 999,
+     "lca_height": 0.7246710200201884,
+     "lca_cluster_size": 6
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": false
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 705,
+     "of": 999,
+     "lca_height": 1.3349785309653661,
+     "lca_cluster_size": 6
+    },
+    "lca_mapped_members": {
+     "lca_rank": 705,
+     "of": 999,
+     "lca_height": 1.3349785309653661,
+     "lca_cluster_size": 6
+    },
+    "first_pair": [
+     "reel",
+     "tench"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 556,
+     "of": 999,
+     "lca_height": 1.1822027276833373,
+     "lca_cluster_size": 3
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": true
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": true,
+     "30": true,
+     "100": true,
+     "300": false
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.008068714594976873,
+     "b_to_a_sum": 0.01103839830210441,
+     "a_to_b_mean": 0.0016137429189953746,
+     "b_to_a_mean": 0.002207679660420882,
+     "a_to_b_max": 0.002009627393780051,
+     "b_to_a_max": 0.002708537951827874
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.9059050440110794,
+     "b_to_a_sum": 0.7861656958406547,
+     "a_to_b_mean": 0.18118100880221588,
+     "b_to_a_mean": 0.15723313916813092,
+     "a_to_b_max": 0.26942742378164913,
+     "b_to_a_max": 0.2670448118676611
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 57.0,
+     "b_to_a_sum": 5.0,
+     "a_to_b_mean": 11.4,
+     "b_to_a_mean": 1.0,
+     "a_to_b_max": 41.0,
+     "b_to_a_max": 2.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 3.0,
+     "b_to_a_sum": 0.0,
+     "a_to_b_mean": 0.6,
+     "b_to_a_mean": 0.0,
+     "a_to_b_max": 2.0,
+     "b_to_a_max": 0.0
+    },
+    "n_loo_images": {
+     "art": 1300,
+     "org": 6500
+    },
+    "n_val_images": {
+     "art": 50,
+     "org": 250
+    }
+   },
+   "per_class_pair": [
+    {
+     "a": "reel",
+     "b": "tench",
+     "Q_ab": 0.0015477705023608538,
+     "Q_ba": 0.0025014966423945106,
+     "Rhat_ab": 0.1898182173730664,
+     "Rhat_ba": 0.21359900841226812,
+     "C_loo_ab": 4,
+     "C_loo_ba": 0,
+     "C_val_ab": 0,
+     "C_val_ba": 0
+    },
+    {
+     "a": "reel",
+     "b": "coho",
+     "Q_ab": 0.002009627393780051,
+     "Q_ba": 0.002708537951827874,
+     "Rhat_ab": 0.26942742378164913,
+     "Rhat_ba": 0.2670448118676611,
+     "C_loo_ab": 41,
+     "C_loo_ba": 2,
+     "C_val_ab": 2,
+     "C_val_ba": 0
+    },
+    {
+     "a": "reel",
+     "b": "sturgeon",
+     "Q_ab": 0.0013345807191232492,
+     "Q_ba": 0.0018046329506371203,
+     "Rhat_ab": 0.11316964288346196,
+     "Rhat_ba": 0.08102194472868783,
+     "C_loo_ab": 3,
+     "C_loo_ba": 0,
+     "C_val_ab": 0,
+     "C_val_ba": 0
+    },
+    {
+     "a": "reel",
+     "b": "barracouta",
+     "Q_ab": 0.0016341227123316158,
+     "Q_ba": 0.0022784429487049795,
+     "Rhat_ab": 0.18562226985221275,
+     "Rhat_ba": 0.15132063657658484,
+     "C_loo_ab": 6,
+     "C_loo_ba": 1,
+     "C_val_ab": 1,
+     "C_val_ba": 0
+    },
+    {
+     "a": "reel",
+     "b": "gar",
+     "Q_ab": 0.0015426132673811033,
+     "Q_ba": 0.0017452878085399252,
+     "Rhat_ab": 0.14786749012068912,
+     "Rhat_ba": 0.07317929425545283,
+     "C_loo_ab": 3,
+     "C_loo_ba": 2,
+     "C_val_ab": 0,
+     "C_val_ba": 0
+    }
+   ]
+  },
+  {
+   "dch_rank": 976,
+   "dch_height": 0.9638008787243222,
+   "art_side_size": 27,
+   "org_side_size": 36,
+   "art_mapped": [
+    "caldron",
+    "dutch_oven",
+    "frying_pan",
+    "wok",
+    "crock_pot",
+    "rotisserie",
+    "soup_bowl"
+   ],
+   "org_mapped": [
+    "gyromitra",
+    "coral_fungus",
+    "hen-of-the-woods",
+    "bolete",
+    "agaric",
+    "stinkhorn",
+    "earthstar",
+    "daisy",
+    "yellow_lady's_slipper"
+   ],
+   "bb_mc": {
+    "lca_full_sides": {
+     "lca_rank": 997,
+     "of": 999,
+     "lca_height": 0.9949283782323024,
+     "lca_cluster_size": 600
+    },
+    "lca_mapped_members": {
+     "lca_rank": 997,
+     "of": 999,
+     "lca_height": 0.9949283782323024,
+     "lca_cluster_size": 600
+    },
+    "first_pair": [
+     "caldron",
+     "gyromitra"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 997,
+     "of": 999,
+     "lca_height": 0.9949283782323024,
+     "lca_cluster_size": 600
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    }
+   },
+   "bb_mc_ward": {
+    "lca_full_sides": {
+     "lca_rank": 991,
+     "of": 999,
+     "lca_height": 3.792912900034945,
+     "lca_cluster_size": 95
+    },
+    "lca_mapped_members": {
+     "lca_rank": 991,
+     "of": 999,
+     "lca_height": 3.792912900034945,
+     "lca_cluster_size": 95
+    },
+    "first_pair": [
+     "caldron",
+     "gyromitra"
+    ],
+    "lca_first_pair": {
+     "lca_rank": 991,
+     "of": 999,
+     "lca_height": 3.792912900034945,
+     "lca_cluster_size": 95
+    },
+    "shared_cluster_first_pair": {
+     "2": true,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    },
+    "all_mapped_in_one_cluster": {
+     "2": true,
+     "13": false,
+     "30": false,
+     "100": false,
+     "300": false
+    }
+   },
+   "cache_evidence_mapped_members": {
+    "Q_masked_reassignment": {
+     "a_to_b_sum": 0.06188677837840408,
+     "b_to_a_sum": 0.05790464616010903,
+     "a_to_b_mean": 0.0009823298155302235,
+     "b_to_a_mean": 0.0009191213676207782,
+     "a_to_b_max": 0.0014028694217966063,
+     "b_to_a_max": 0.0011640879870445607
+    },
+    "Rhat_rowl2_residual": {
+     "a_to_b_sum": 0.44992610229020186,
+     "b_to_a_sum": 0.17467024615585497,
+     "a_to_b_mean": 0.007141684163336538,
+     "b_to_a_mean": 0.0027725435897754756,
+     "a_to_b_max": 0.039682835062779816,
+     "b_to_a_max": 0.014903572103774345
+    },
+    "C_loo_top1_confusion": {
+     "a_to_b_sum": 1.0,
+     "b_to_a_sum": 4.0,
+     "a_to_b_mean": 0.015873015873015872,
+     "b_to_a_mean": 0.06349206349206349,
+     "a_to_b_max": 1.0,
+     "b_to_a_max": 2.0
+    },
+    "C_val_top1_confusion": {
+     "a_to_b_sum": 0.0,
+     "b_to_a_sum": 0.0,
+     "a_to_b_mean": 0.0,
+     "b_to_a_mean": 0.0,
+     "a_to_b_max": 0.0,
+     "b_to_a_max": 0.0
+    },
+    "n_loo_images": {
+     "art": 8909,
+     "org": 11700
+    },
+    "n_val_images": {
+     "art": 350,
+     "org": 450
+    }
+   }
+  }
+ ],
+ "real_multilabel_check": {
+  "status": "not run",
+  "reason": "ImageNet ReaL annotations (real.json) are not on the server; searched /home/p2109416 and STP-project/data. The spec makes this check conditional on the file existing."
+ },
+ "note": "Confusion matrices: rows = true class, columns = predicted class. LOO uses the kappa=4 fused cache over the 1.28M training images; val uses the same cache (bank = all training images) on the 50k validation images."
+}

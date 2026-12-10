@@ -1,5 +1,7 @@
 # Torch PCFH
 
+> **DMKD 2027 submission (Debiased Cache Hierarchy):** the code behind the paper is in [`dmkd2027/`](dmkd2027/README.md). The rest of this repository is the earlier version, and `dmkd2027/` imports its `src/` and `scripts/diagnostics/`.
+
 Torch PCFH builds cache-response hierarchies from pre-extracted visual features. The experiment scripts are thin wrappers around `building_hierarchy.py`; use environment variables to point them at your data and runtime.
 
 ## Expected Data Layout
