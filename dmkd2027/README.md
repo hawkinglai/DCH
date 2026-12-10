@@ -18,6 +18,7 @@ It was frozen, together with `PREREGISTRATION.md` and `run_confirmation.py`, bef
 
 ```bash
 cd frozen_v3 && sha256sum -c FROZEN_V3.sha256
+cd ../phaseB/eval3d && sha256sum -c --ignore-missing FROZEN_04c.sha256   # caches it also lists are not shipped
 ```
 
 Two other hash files cover helper code that was also fixed before use:
@@ -130,7 +131,7 @@ cd dmkd2027/final_round && python f12_sets.py 0 20ng    # GPU id, benchmark; wri
 
 ## Checks done on this release
 
-- The three hash lists pass on this folder as committed.
+- `frozen_v3/FROZEN_V3.sha256` passes in full on a fresh clone of this branch. The other two lists also cover files that are not shipped: feature caches, and one sensitivity script under `eval3d/`. Every file they list that is shipped passes (`sha256sum -c --ignore-missing`).
 - Every Python file compiles.
 - A fresh copy of the folder, set up only through `env.sh`, reran `final_round/f12_sets.py 0 20ng`. It reproduced the stored `F12/20ng.json` in all 109 numeric fields compared (timing fields excluded), including DCH Class-NMI .711.
 - Rerunning `paper_results/final_round/tables/table6a_rows.py` regenerated `f5_cells.json` byte for byte.
